@@ -1,6 +1,6 @@
 # EXHALE · 呼出
 
-沉浸式情绪释放与匿名表达空间 — An interactive dark-luxury sanctuary for emotional release, anonymous sticky notes, cathartic mini-games, and generative ambient soundscapes.
+沉浸式情绪释放与匿名表达空间 — An interactive dark-luxury sanctuary for emotional release, anonymous sticky notes, cathartic mini-games, and curated ambient soundscapes.
 
 - **在线体验 Live Site**: https://haizhuai.github.io/exhale/
 - **源码仓库 Repository**: https://github.com/HaizhuAI/exhale
@@ -13,13 +13,13 @@
    - 灵感源自 `willdphan/willphan-skills` 的 `ui-wireframe-reveal`：以 3D 透视俯角自绘页面线框、尺度标注与地板点阵，随后升起玻璃浮雕区块并平滑放平展开。
    - 点击「戴上耳机 · 进入」即满足浏览器音频策略并实现音乐自动淡入播放；同时提供「静音进入」与「跳过动画」。
 
-2. **动态情绪色温调色盘 (`01 / Mood Picker`)**
-   - 内置 6 种情绪（平静 / 难过 / 愤怒 / 焦虑 / 疲惫 / 开心），使用 CSS `@property --accent-h` 驱动全局极光背景、粒子呼吸与交互高光平滑过渡。
-   - 悬停带磁吸微动，选中后自动打出安抚语并推荐匹配的氛围声景。
+2. **沉浸序幕与此刻呼出 (`01 / Sanctuary`)**
+   - 极简克制的夜间氛围序幕，随当前曲目自动微调柔和低饱和极光与微粒呼吸，避免花哨色球打断沉浸感。
+   - 提供「此刻呼出」即时发泄区，写下一句话可直接「当场烧掉」（Canvas 火星粒子消散 + 暖心回响）或「放进树洞」。
 
 3. **匿名便利贴树洞墙 (`02 / The Wall`)**
    - 灵感源自 `inspora.design` 的暗调画廊排版与细线元数据系统，采用响应式瀑布流布局。
-   - 支持按情绪筛选、最新/最暖排序、关键词搜索、随机抽取一条、3D 悬停倾斜与高光追踪。
+   - 支持标签筛选、最新/最暖排序、关键词搜索、随机抽取一条、3D 悬停倾斜与高光追踪。
    - 支持「抱抱」（每台设备限一次，附带粒子动效）与沉浸式「燃烧销毁」（Canvas 火星向上侵蚀消散并伴随音效）。
    - 默认预置 36 条贴近生活的中文匿名便利贴；所有发帖与状态默认保存在本地浏览器（`localStorage`），并支持零改造切换至 Supabase 多人共享。
 
@@ -30,10 +30,31 @@
    - **G-04 尖叫罐**：支持请求麦克风音量吹喊蓄力，或直接按住按钮 / 空格键蓄满撑破释放压力。
    - **G-05 呼吸引导**：支持 4-7-8 舒缓呼吸与 4-4-4-4 方形呼吸模式，附带可选阶段引导音。
 
-5. **实时合成氛围歌单 & 自定义音乐 (`04 / Soundscape & PlayerDock`)**
-   - **5 首 Web Audio API 零版权实时合成音轨**：晚风 (`Lo-fi Dusk`)、雨夜 (`Rain Room`)、深海 (`Abyss`)、星尘 (`Stardust`)、心跳 (`Pulse`)，无需加载大型音频文件。
-   - **自定义音频扩展**：支持拖拽上传本地音频文件（通过 `IndexedDB` 持久化保存在你的浏览器中），以及添加外部音频直链（`.mp3` / `.ogg` / `.m4a`）。
-   - 底部悬浮玻璃播放胶囊支持频谱可视化、音量调节、快捷键（`Space` 播放/暂停、`←/→` 切歌、`M` 静音）、Media Session 媒体控制与陪伴计时。
+5. **iOS 风格悬浮音乐控制器与策展歌单 (`04 / Curated Soundscape`)**
+   - 浏览页面时播放器默认收起为右下角 56×56px 悬浮呼吸球，不打扰主阅读流；点击悬浮球或顶栏声音指示器即可展开 iOS 控制中心风格的磨砂玻璃音乐卡片（支持进度条拖拽、循环模式切换、iOS 音量滑块、实时频谱与内联歌单队列）。
+   - 内置 5 首 Web Audio API 实时合成的无版权氛围音轨：晚风 (`Lo-fi Dusk`)、雨夜 (`Rain Room`)、深海 (`Abyss`)、星尘 (`Stardust`)、心跳 (`Pulse`)。
+   - 访客不可自行导入歌单，全部曲目由管理员通过后台统一维护与发布。
+
+---
+
+## 管理员歌单管理指南 Admin Playlist Management
+
+站点曲目清单托管于 [`public/playlist.json`](public/playlist.json)，访客加载页面时自动拉取。普通访客仅可收听与切换已上架曲目，无法自行上传或导入音频。
+
+### 方式 A：通过管理员控制台管理（推荐）
+
+1. 通过页面页脚右下角 **「管理员入口」**、访问 `?admin=1` / `#admin` 或按快捷键 `Alt + Shift + A` 打开控制台。
+2. 输入管理员校验码进入（默认校验码：`exhale-admin`；可通过构建环境变量 `VITE_ADMIN_PASSCODE` 自定义）。
+3. 在控制台中支持：
+   - 对现有曲目进行排序（`↑`/`↓`）、上下架（`已上架`/`已隐藏`）、编辑标题/标签/简介、实时试听或删除。
+   - 上传本地音频文件（MP3 / OGG / M4A / WAV）或添加音频直链 / 仓库路径并实时试听预览。
+4. 发布变更至所有访客：
+   - **直接同步到 GitHub Pages**：填入拥有 `Contents: Read & Write` 权限的 GitHub Fine-grained PAT（仅保存在当前会话 `sessionStorage` 中），点击 **「上传音频并提交更新」**，系统会自动将本地音频上传至 `public/audio/` 并提交 `public/playlist.json`，触发 GitHub Actions 自动部署。
+   - **手动导出提交**：也可点击 **「导出 playlist.json」**，连同音频文件一起提交到仓库的 `public/` 目录。
+
+### 方式 B：直接编辑仓库文件
+
+将音频文件放到 `public/audio/`（例如 `public/audio/midnight.mp3`），并在 `public/playlist.json` 的 `tracks` 数组中追加一项（`kind: "audio"`, `src: "audio/midnight.mp3"`），推送 `main` 分支后 GitHub Actions 会自动更新线上网站。
 
 ---
 
@@ -109,6 +130,7 @@ grant execute on function public.hug_note(uuid) to anon;
 ```env
 VITE_SUPABASE_URL=https://your-project.supabase.co
 VITE_SUPABASE_ANON_KEY=your-anon-key
+VITE_ADMIN_PASSCODE=your-custom-passcode
 ```
 
 ---

@@ -1,4 +1,8 @@
-export function Footer() {
+interface FooterProps {
+  onOpenAdmin: () => void;
+}
+
+export function Footer({ onOpenAdmin }: FooterProps) {
   return (
     <footer className="site-footer">
       <div className="shell footer-grid">
@@ -37,6 +41,17 @@ export function Footer() {
             </a>
           </div>
           <div>EXHALE · 呼出 — ALL AUDIO &amp; DATA PROCESSED LOCALLY</div>
+          <div>
+            <button
+              type="button"
+              className="footer-admin-btn"
+              onClick={onOpenAdmin}
+              aria-label="打开管理员歌单控制台"
+              data-cursor="hover"
+            >
+              管理员入口
+            </button>
+          </div>
         </div>
       </div>
     </footer>

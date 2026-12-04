@@ -69,7 +69,7 @@ export function Visualizer({
   return (
     <canvas
       ref={canvasRef}
-      style={{ width, height, display: 'block' }}
+      style={{ width, maxWidth: '100%', height, display: 'block' }}
       aria-hidden="true"
     />
   );

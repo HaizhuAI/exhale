@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { PlayerProvider, usePlayer } from './audio/PlayerContext';
+import { AdminModal } from './components/admin/AdminModal';
 import { Backdrop } from './components/Backdrop';
 import { Cursor } from './components/Cursor';
 import { Footer } from './components/Footer';
@@ -7,19 +8,23 @@ import { GamesHub } from './components/games/GamesHub';
 import { Hero } from './components/Hero';
 import { IntroGate } from './components/IntroGate';
 import { Nav } from './components/Nav';
-import { PlayerDock } from './components/player/PlayerDock';
+import { FloatingPlayer } from './components/player/FloatingPlayer';
 import { Playlist } from './components/player/Playlist';
 import { Wall } from './components/wall/Wall';
-import { MoodProvider, useMood } from './lib/MoodContext';
+import { generateAnonName } from './lib/anon';
 import { getHuggedSet, notesStore, type NewNote, type Note } from './lib/notes';
 
 function ExhaleShell() {
-  const { mood } = useMood();
-  const { enterWithAudio, enterMuted } = usePlayer();
+  const { enterWithAudio, enterMuted, setControllerOpen } = usePlayer();
 
   const [notes, setNotes] = useState<Note[]>([]);
   const [huggedIds, setHuggedIds] = useState<Set<string>>(() => getHuggedSet());
   const [toast, setToast] = useState<string | null>(null);
+  const [adminOpen, setAdminOpen] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    const params = new URLSearchParams(window.location.search);
+    return params.get('admin') === '1' || window.location.hash === '#admin';
+  });
   const toastTimerRef = useRef<number>(0);
 
   const showToast = useCallback((msg: string) => {
@@ -44,6 +49,17 @@ function ExhaleShell() {
     };
   }, []);
 
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.altKey && e.shiftKey && e.key.toLowerCase() === 'a') {
+        e.preventDefault();
+        setAdminOpen((o) => !o);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
   const handleAddNote = useCallback(
     async (newNote: NewNote) => {
       const created = await notesStore.add(newNote);
@@ -53,16 +69,31 @@ function ExhaleShell() {
     [showToast],
   );
 
-  const handleHugNote = useCallback(async (id: string) => {
-    if (huggedIds.has(id)) return;
-    setHuggedIds((prev) => {
-      const next = new Set(prev);
-      next.add(id);
-      return next;
-    });
-    setNotes((prev) => prev.map((n) => (n.id === id ? { ...n, hugs: n.hugs + 1 } : n)));
-    await notesStore.hug(id);
-  }, [huggedIds]);
+  const handleQuickPost = useCallback(
+    async (text: string) => {
+      await handleAddNote({
+        text,
+        mood: 'calm',
+        tint: 'mist',
+        author: generateAnonName(),
+      });
+    },
+    [handleAddNote],
+  );
+
+  const handleHugNote = useCallback(
+    async (id: string) => {
+      if (huggedIds.has(id)) return;
+      setHuggedIds((prev) => {
+        const next = new Set(prev);
+        next.add(id);
+        return next;
+      });
+      setNotes((prev) => prev.map((n) => (n.id === id ? { ...n, hugs: n.hugs + 1 } : n)));
+      await notesStore.hug(id);
+    },
+    [huggedIds],
+  );
 
   const handleBurnNote = useCallback(
     async (id: string) => {
@@ -81,12 +112,12 @@ function ExhaleShell() {
   const handleGateEnter = useCallback(
     async (withAudio: boolean) => {
       if (withAudio) {
-        await enterWithAudio(mood.trackId);
+        await enterWithAudio();
       } else {
         enterMuted();
       }
     },
-    [enterMuted, enterWithAudio, mood.trackId],
+    [enterMuted, enterWithAudio],
   );
 
   return (
@@ -98,7 +129,12 @@ function ExhaleShell() {
       <div style={{ position: 'relative', zIndex: 2 }}>
         <Nav />
         <main>
-          <Hero notesCount={notes.length} totalHugs={totalHugs} />
+          <Hero
+            notes={notes}
+            totalHugs={totalHugs}
+            onQuickPost={handleQuickPost}
+            onOpenMusic={() => setControllerOpen(true)}
+          />
           <Wall
             notes={notes}
             huggedIds={huggedIds}
@@ -109,10 +145,11 @@ function ExhaleShell() {
           <GamesHub />
           <Playlist />
         </main>
-        <Footer />
+        <Footer onOpenAdmin={() => setAdminOpen(true)} />
       </div>
 
-      <PlayerDock />
+      <FloatingPlayer />
+      <AdminModal open={adminOpen} onClose={() => setAdminOpen(false)} />
 
       {toast && (
         <div className="toast-pill" role="status" aria-live="polite">
@@ -127,10 +164,8 @@ function ExhaleShell() {
 
 export default function App() {
   return (
-    <MoodProvider>
-      <PlayerProvider>
-        <ExhaleShell />
-      </PlayerProvider>
-    </MoodProvider>
+    <PlayerProvider>
+      <ExhaleShell />
+    </PlayerProvider>
   );
 }

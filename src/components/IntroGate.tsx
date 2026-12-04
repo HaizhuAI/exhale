@@ -115,8 +115,9 @@ export function IntroGate({ onEnter }: IntroGateProps) {
             <rect className="wire-stroke d4" x="340" y="406" width="218" height="70" rx="10" />
             <rect className="wire-stroke d5" x="580" y="384" width="220" height="92" rx="10" />
 
-            {/* Bottom player dock wireframe */}
-            <rect className="wire-stroke d5" x="280" y="494" width="340" height="36" rx="18" />
+            {/* Floating circular player orb wireframe */}
+            <circle className="wire-stroke d5" cx="816" cy="508" r="22" />
+            <circle className="wire-stroke d5" cx="816" cy="508" r="10" />
 
             {/* Dimension annotations & crosshairs */}
             <g className="wire-annot" fill="#9ca3af" fontFamily="JetBrains Mono, monospace" fontSize="10">
@@ -130,7 +131,7 @@ export function IntroGate({ onEnter }: IntroGateProps) {
             </g>
             <g className="wire-annot d2" fill="#9ca3af" fontFamily="JetBrains Mono, monospace" fontSize="10">
               <text x="720" y="114">y: 0.618</text>
-              <text x="640" y="516">AUDIO_DOCK // 340×36</text>
+              <text x="668" y="512">AUDIO_ORB // 56×56</text>
             </g>
           </svg>
 

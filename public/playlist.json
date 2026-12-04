@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-05T03:00:00Z",
+  "tracks": [
+    {
+      "id": "dusk",
+      "kind": "generative",
+      "name": "晚风",
+      "en": "Lo-fi Dusk",
+      "moodLabel": "夜风",
+      "hue": 195,
+      "desc": "72 BPM 暖电钢和弦 · 轻微黑胶底噪",
+      "enabled": true
+    },
+    {
+      "id": "rain",
+      "kind": "generative",
+      "name": "雨夜",
+      "en": "Rain Room",
+      "moodLabel": "听雨",
+      "hue": 225,
+      "desc": "细密白雨 · 缓慢低通铺底合成器",
+      "enabled": true
+    },
+    {
+      "id": "abyss",
+      "kind": "generative",
+      "name": "深海",
+      "en": "Abyss",
+      "moodLabel": "潜行",
+      "hue": 210,
+      "desc": "低频脉冲长鸣 · 远海鲸吟混响",
+      "enabled": true
+    },
+    {
+      "id": "stardust",
+      "kind": "generative",
+      "name": "星尘",
+      "en": "Stardust",
+      "moodLabel": "微光",
+      "hue": 262,
+      "desc": "五声音阶玻璃钟声 · 回声延迟漫游",
+      "enabled": true
+    },
+    {
+      "id": "pulse",
+      "kind": "generative",
+      "name": "心跳",
+      "en": "Pulse",
+      "moodLabel": "宣泄",
+      "hue": 12,
+      "desc": "88 BPM 暗调心跳鼓点 · 情绪宣泄律动",
+      "enabled": true
+    }
+  ]
+}

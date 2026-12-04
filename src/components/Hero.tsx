@@ -1,86 +1,258 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { engine } from '../audio/engine';
 import { usePlayer } from '../audio/PlayerContext';
-import { useMood } from '../lib/MoodContext';
-import { MoodPicker } from './MoodPicker';
+import {
+  getPostCooldownRemaining,
+  markPostTimestamp,
+  MAX_NOTE_LENGTH,
+  MIN_NOTE_LENGTH,
+  sanitizeNoteText,
+} from '../lib/filter';
+import type { Note } from '../lib/notes';
+import { Annot } from './Annot';
 import './Hero.css';
 
 interface HeroProps {
-  notesCount: number;
+  notes: Note[];
   totalHugs: number;
+  onQuickPost: (text: string) => Promise<void>;
+  onOpenMusic: () => void;
 }
 
-export function Hero({ notesCount, totalHugs }: HeroProps) {
-  const { mood } = useMood();
-  const { tracks, selectTrack, currentTrack, isPlaying } = usePlayer();
-  const [typedText, setTypedText] = useState(mood.desc);
+const VENT_COMFORT_LINES = [
+  '它已经化成今夜的一阵烟，你可以松一口气了。',
+  '不说给任何人听也没关系，火光接住了这句心事。',
+  '把沉重留给刚才，把轻盈留给接下来的呼吸。',
+  '此刻过去了，你依然稳稳地站在这里。',
+];
+
+export function Hero({ notes, totalHugs, onQuickPost, onOpenMusic }: HeroProps) {
+  const { currentTrack, isPlaying } = usePlayer();
+
+  const [ventText, setVentText] = useState('');
+  const [burning, setBurning] = useState(false);
+  const [ventFeedback, setVentFeedback] = useState<string | null>(null);
+  const [posting, setPosting] = useState(false);
+  const [whisperIdx, setWhisperIdx] = useState(0);
+
+  const cardRef = useRef<HTMLDivElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) {
-      setTypedText(mood.desc);
+    if (notes.length <= 1) return;
+    const id = window.setInterval(() => {
+      setWhisperIdx((i) => (i + 1) % notes.length);
+    }, 6000);
+    return () => window.clearInterval(id);
+  }, [notes.length]);
+
+  const handleQuickBurn = () => {
+    const trimmed = ventText.trim();
+    if (!trimmed || burning) {
+      setVentFeedback('先在上面写下哪怕半句话，再交给火光吧。');
       return;
     }
-    setTypedText('');
-    let idx = 0;
-    const id = window.setInterval(() => {
-      idx++;
-      setTypedText(mood.desc.slice(0, idx));
-      if (idx >= mood.desc.length) {
-        window.clearInterval(id);
-      }
-    }, 55);
-    return () => window.clearInterval(id);
-  }, [mood.desc]);
+    setVentFeedback(null);
+    setBurning(true);
+    engine.sfx.whoosh();
+    engine.sfx.crackle(1.2);
 
-  const recommended = tracks.find((t) => t.id === mood.trackId) || tracks[0];
-  const isAlreadyPlayingThis = isPlaying && currentTrack.id === recommended.id;
+    const canvas = canvasRef.current;
+    const card = cardRef.current;
+    if (!canvas || !card) {
+      window.setTimeout(() => {
+        setBurning(false);
+        setVentText('');
+        setVentFeedback(
+          VENT_COMFORT_LINES[Math.floor(Math.random() * VENT_COMFORT_LINES.length)],
+        );
+      }, 1300);
+      return;
+    }
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const w = card.clientWidth;
+    const h = card.clientHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    canvas.width = Math.floor(w * dpr);
+    canvas.height = Math.floor(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const chars = Array.from(trimmed.slice(0, 64));
+    const particles = chars.map((ch, idx) => ({
+      ch,
+      x: 28 + ((idx % 22) / 22) * Math.max(120, w - 56) + (Math.random() - 0.5) * 8,
+      y: 78 + Math.floor(idx / 22) * 24,
+      vx: (Math.random() - 0.5) * 1.4,
+      vy: -1.1 - Math.random() * 2.1,
+      life: 0,
+      maxLife: 42 + Math.random() * 28,
+    }));
+
+    let rafId = 0;
+    const start = performance.now();
+    const tick = (now: number) => {
+      const elapsed = now - start;
+      ctx.clearRect(0, 0, w, h);
+      ctx.font = '16px "Noto Serif SC", serif';
+
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy -= 0.025;
+        p.life++;
+        const ratio = Math.min(1, p.life / p.maxLife);
+        const alpha = Math.max(0, 1 - ratio);
+        const hue = 36 - ratio * 24;
+        ctx.fillStyle = `hsla(${hue}, 88%, 62%, ${alpha.toFixed(3)})`;
+        ctx.fillText(p.ch, p.x, p.y);
+      }
+
+      if (elapsed < 1300) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        ctx.clearRect(0, 0, w, h);
+        setBurning(false);
+        setVentText('');
+        setVentFeedback(
+          VENT_COMFORT_LINES[Math.floor(Math.random() * VENT_COMFORT_LINES.length)],
+        );
+      }
+    };
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  };
+
+  const handleQuickPost = async () => {
+    const cleaned = sanitizeNoteText(ventText);
+    if (cleaned.length < MIN_NOTE_LENGTH) {
+      setVentFeedback(`至少写下 ${MIN_NOTE_LENGTH} 个字再放进树洞。`);
+      return;
+    }
+    const cd = getPostCooldownRemaining();
+    if (cd > 0) {
+      setVentFeedback(`请稍微歇一会再发布（剩余 ${cd} 秒）。`);
+      return;
+    }
+    setPosting(true);
+    setVentFeedback(null);
+    try {
+      await onQuickPost(cleaned);
+      markPostTimestamp();
+      setVentText('');
+      engine.sfx.heart();
+      setVentFeedback('已化作匿名便利贴，悄悄放进了下方树洞墙。');
+    } catch {
+      setVentFeedback('投递没有成功，请稍后再试。');
+    } finally {
+      setPosting(false);
+    }
+  };
+
+  const whisper = notes.length > 0 ? notes[whisperIdx % notes.length] : null;
 
   return (
-    <section id="mood" className="hero-section">
+    <section id="sanctuary" className="hero-section">
       <div className="shell">
         <div className="hero-top-meta">
-          <div className="section-index">01 / 情绪调色盘</div>
-          <span className="mono-label">SPECTRUM // HUE {mood.hue}°</span>
+          <div className="section-index">01 / 沉浸序幕</div>
+          <span className="mono-label">
+            SANCTUARY // {currentTrack.name} · {isPlaying ? 'ON AIR' : 'STANDBY'}
+          </span>
         </div>
 
         <h1 className="hero-headline">
-          今天，你的心情是什么颜色？
+          把说不出口的，交给今夜。
           <span className="hero-headline-en">
-            What color does your breath carry tonight?
+            Leave the unspoken to the night.
           </span>
         </h1>
 
-        <MoodPicker />
+        <Annot label="QUICK_RELEASE // 200 CHARS" always>
+          <div ref={cardRef} className="hero-vent-card glass">
+            <canvas ref={canvasRef} className="hero-vent-canvas" aria-hidden="true" />
+            <div className="hero-vent-head">
+              <span className="mono-label" style={{ color: 'var(--accent)' }}>
+                此刻呼出 · QUICK VENT
+              </span>
+              <span className="mono-label">
+                {ventText.length} / {MAX_NOTE_LENGTH}
+              </span>
+            </div>
 
-        <div className="hero-response-bar">
-          <div className="hero-typewriter" aria-live="polite">
-            <span>{typedText}</span>
-            <span className="hero-cursor-blink" aria-hidden="true" />
+            <textarea
+              className={`hero-vent-textarea ${burning ? 'is-burning' : ''}`}
+              value={ventText}
+              maxLength={MAX_NOTE_LENGTH}
+              onChange={(e) => setVentText(e.target.value)}
+              placeholder="此时此刻想说什么？写下它，放进匿名树洞，或在这里亲手烧掉…"
+              disabled={burning || posting}
+            />
+
+            <div className="hero-vent-footer">
+              <span className="mono-label">
+                完全匿名 · 可随时销毁 · 无任何社交压力
+              </span>
+              <div className="hero-vent-actions">
+                <button
+                  type="button"
+                  className="btn-pill"
+                  onClick={handleQuickBurn}
+                  disabled={burning || posting}
+                  data-cursor="hover"
+                >
+                  {burning ? '燃烧消散中…' : '当场烧掉'}
+                </button>
+                <button
+                  type="button"
+                  className="btn-pill is-primary"
+                  onClick={() => void handleQuickPost()}
+                  disabled={burning || posting}
+                  data-cursor="hover"
+                >
+                  {posting ? '正在放进树洞…' : '放进树洞'}
+                </button>
+              </div>
+            </div>
+
+            {ventFeedback && (
+              <div className="hero-burn-quote" aria-live="polite">
+                {ventFeedback}
+              </div>
+            )}
           </div>
+        </Annot>
 
-          <button
-            type="button"
-            className={`btn-pill ${isAlreadyPlayingThis ? 'is-primary' : ''}`}
-            onClick={() => void selectTrack(recommended.id)}
-            data-cursor="hover"
-          >
-            <span>{isAlreadyPlayingThis ? '正在播放' : '播放适合的声音 →'}</span>
-            <span>
-              {recommended.name} · {recommended.en}
-            </span>
-          </button>
-        </div>
+        {whisper && (
+          <div className="hero-whisper-bar">
+            <div className="hero-whisper-text">
+              “{whisper.text.length > 56 ? `${whisper.text.slice(0, 56)}…` : whisper.text}”
+              <span className="hero-whisper-author">— {whisper.author}</span>
+            </div>
+            <a href="#wall" className="btn-pill" data-cursor="hover">
+              进入树洞墙 ↓
+            </a>
+          </div>
+        )}
 
         <div className="hero-stats-row">
           <span>
-            已有 <strong className="hero-stat-val">{notesCount}</strong> 份情绪被安放
+            已有 <strong className="hero-stat-val">{notes.length}</strong> 份情绪被安放
           </span>
           <span>
-            今日拥抱 <strong className="hero-stat-val">{totalHugs}</strong>
+            共鸣拥抱 <strong className="hero-stat-val">{totalHugs}</strong>
           </span>
-          <span>
-            当前频率 <strong className="hero-stat-val">{mood.label} ({mood.en})</strong>
-          </span>
+          <button
+            type="button"
+            className="btn-pill"
+            style={{ padding: '5px 12px', fontSize: 11 }}
+            onClick={onOpenMusic}
+            data-player-trigger="true"
+            data-cursor="hover"
+          >
+            正在伴随：{currentTrack.name} · 打开控制器
+          </button>
         </div>
       </div>
     </section>

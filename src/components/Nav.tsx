@@ -1,17 +1,17 @@
 import { useEffect, useState } from 'react';
-import { useMood } from '../lib/MoodContext';
+import { usePlayer } from '../audio/PlayerContext';
 import './Nav.css';
 
 const SECTIONS = [
-  { id: 'mood', index: '01', label: '心情' },
+  { id: 'sanctuary', index: '01', label: '序幕' },
   { id: 'wall', index: '02', label: '树洞墙' },
   { id: 'games', index: '03', label: '解压室' },
-  { id: 'sound', index: '04', label: '声音' },
+  { id: 'sound', index: '04', label: '声景' },
 ];
 
 export function Nav() {
-  const { mood } = useMood();
-  const [activeId, setActiveId] = useState('mood');
+  const { currentTrack, isPlaying, toggleController } = usePlayer();
+  const [activeId, setActiveId] = useState('sanctuary');
   const [clock, setClock] = useState(() => formatNow());
 
   useEffect(() => {
@@ -44,7 +44,7 @@ export function Nav() {
   return (
     <header className="top-nav glass">
       <div className="shell top-nav-inner">
-        <a href="#mood" className="nav-brand" data-cursor="hover">
+        <a href="#sanctuary" className="nav-brand" data-cursor="hover">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <circle cx="12" cy="12" r="9" stroke="var(--accent)" strokeOpacity="0.4" strokeDasharray="2 2" />
             <circle cx="12" cy="12" r="5" stroke="var(--accent)" strokeWidth="1.4" />
@@ -70,11 +70,21 @@ export function Nav() {
 
         <div className="nav-right">
           <span className="nav-clock">{clock}</span>
-          <a href="#mood" className="nav-mood-chip" data-cursor="hover">
-            <span className="nav-mood-dot" />
-            <span>{mood.label}</span>
-            <span className="nav-mood-en">{mood.en}</span>
-          </a>
+          <button
+            type="button"
+            className="nav-sound-pill"
+            onClick={toggleController}
+            data-player-trigger="true"
+            data-cursor="hover"
+            aria-label="打开音乐控制器"
+          >
+            <span className={`nav-sound-bars ${isPlaying ? 'is-live' : ''}`} aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
+            <span>{currentTrack.name}</span>
+          </button>
         </div>
       </div>
     </header>

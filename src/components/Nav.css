@@ -51,6 +51,8 @@
   border-radius: var(--radius-pill);
   font-size: 12.5px;
   color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: color 0.2s ease, background-color 0.2s ease;
 }
 
@@ -88,36 +90,55 @@
   color: var(--muted);
 }
 
-.nav-mood-chip {
+.nav-sound-pill {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 5px 11px;
+  gap: 8px;
+  padding: 5px 12px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--hairline);
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(255, 255, 255, 0.035);
   font-size: 12px;
+  color: var(--text);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
-.nav-mood-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
+.nav-sound-pill:hover {
+  border-color: var(--hairline-strong);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.nav-sound-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11px;
+}
+
+.nav-sound-bars span {
+  width: 2px;
+  border-radius: 999px;
   background: var(--accent);
-  box-shadow: 0 0 10px var(--accent-glow);
+  height: 4px;
 }
 
-.nav-mood-en {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--muted);
+.nav-sound-bars.is-live span {
+  animation: navEq 0.85s ease-in-out infinite alternate;
+}
+
+.nav-sound-bars.is-live span:nth-child(1) { height: 6px; animation-delay: 0s; }
+.nav-sound-bars.is-live span:nth-child(2) { height: 11px; animation-delay: 0.25s; }
+.nav-sound-bars.is-live span:nth-child(3) { height: 7px; animation-delay: 0.5s; }
+
+@keyframes navEq {
+  0% { transform: scaleY(0.45); }
+  100% { transform: scaleY(1); }
 }
 
 @media (max-width: 820px) {
   .nav-clock,
-  .nav-mood-en,
   .nav-brand-zh {
     display: none;
   }
@@ -133,12 +154,31 @@
 }
 
 @media (max-width: 560px) {
+  .top-nav-inner {
+    gap: 6px;
+  }
+
+  .nav-brand-en {
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+  }
+
   .nav-link-idx {
     display: none;
   }
 
-  .nav-mood-chip {
+  .nav-links {
+    gap: 1px;
+  }
+
+  .nav-link {
+    padding: 4px 6px;
+    font-size: 11px;
+  }
+
+  .nav-sound-pill {
     padding: 4px 8px;
+    gap: 5px;
     font-size: 11px;
   }
 }

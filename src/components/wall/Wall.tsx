@@ -1,7 +1,6 @@
 import { AnimatePresence } from 'framer-motion';
 import { useMemo, useState } from 'react';
 import { MOODS, type MoodId } from '../../lib/moods';
-import { useMood } from '../../lib/MoodContext';
 import type { NewNote, Note } from '../../lib/notes';
 import { Composer } from './Composer';
 import { NoteCard } from './NoteCard';
@@ -17,7 +16,6 @@ interface WallProps {
 }
 
 export function Wall({ notes, huggedIds, onAddNote, onHugNote, onBurnNote }: WallProps) {
-  const { moodId } = useMood();
   const [filterMood, setFilterMood] = useState<'all' | MoodId>('all');
   const [sortBy, setSortBy] = useState<'latest' | 'warmest'>('latest');
   const [search, setSearch] = useState('');
@@ -169,7 +167,7 @@ export function Wall({ notes, huggedIds, onAddNote, onHugNote, onBurnNote }: Wal
 
       <Composer
         open={composerOpen}
-        defaultMood={moodId}
+        defaultMood="calm"
         onClose={() => setComposerOpen(false)}
         onSubmit={onAddNote}
       />

@@ -50,6 +50,7 @@
 
 .wall-item {
   break-inside: avoid;
+  scroll-margin-top: 84px;
   margin-bottom: 18px;
   padding-top: 8px;
 }

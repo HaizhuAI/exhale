@@ -1,7 +1,8 @@
 .hero-section {
   position: relative;
-  min-height: calc(100vh - 80px);
-  padding: clamp(104px, 14vh, 148px) 0 clamp(64px, 9vh, 108px);
+  min-height: calc(100vh - 40px);
+  scroll-margin-top: 84px;
+  padding: clamp(104px, 14vh, 148px) 0 clamp(68px, 9vh, 108px);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -13,17 +14,17 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
 }
 
 .hero-headline {
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 400;
-  font-size: clamp(36px, 5.8vw, 76px);
+  font-size: clamp(38px, 5.8vw, 76px);
   line-height: 1.12;
   letter-spacing: -0.015em;
-  max-width: 15ch;
+  max-width: 16ch;
 }
 
 .hero-headline-en {
@@ -31,140 +32,123 @@
   margin-top: 10px;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: clamp(18px, 2.4vw, 30px);
+  font-size: clamp(18px, 2.3vw, 28px);
   color: var(--muted);
   letter-spacing: 0.01em;
 }
 
-.mood-picker-wrap {
-  margin-top: clamp(34px, 5vw, 56px);
-}
-
-.mood-orbs-grid {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: clamp(12px, 2vw, 22px);
-}
-
-.mood-orb-btn {
+/* Quick-Release Console */
+.hero-vent-card {
   position: relative;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  padding: 20px 12px 16px;
+  margin-top: clamp(30px, 4.5vw, 46px);
   border-radius: var(--radius-lg);
-  border: 1px solid var(--hairline);
-  background: rgba(255, 255, 255, 0.024);
-  transition:
-    border-color 0.3s ease,
-    background-color 0.3s ease,
-    box-shadow 0.35s ease;
+  padding: clamp(18px, 3vw, 26px);
+  overflow: hidden;
 }
 
-.mood-orb-btn:hover {
-  border-color: var(--hairline-strong);
-  background: rgba(255, 255, 255, 0.048);
+.hero-vent-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
 }
 
-.mood-orb-btn.is-active {
-  border-color: hsla(var(--orb-h), 85%, 68%, 0.65);
-  background: hsla(var(--orb-h), 80%, 55%, 0.09);
-  box-shadow: 0 18px 46px hsla(var(--orb-h), 80%, 45%, 0.22);
-}
-
-.mood-orb-sphere {
-  position: relative;
-  width: clamp(54px, 6vw, 74px);
-  height: clamp(54px, 6vw, 74px);
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at 32% 28%,
-    hsla(var(--orb-h), 92%, 82%, 0.92) 0%,
-    hsla(var(--orb-h), 84%, 58%, 0.65) 42%,
-    hsla(var(--orb-h), 72%, 22%, 0.35) 100%
-  );
-  box-shadow:
-    inset -8px -10px 18px rgba(0, 0, 0, 0.48),
-    inset 4px 4px 12px rgba(255, 255, 255, 0.35),
-    0 0 28px hsla(var(--orb-h), 85%, 62%, 0.28);
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
-  animation: orbFloat 5.6s ease-in-out infinite;
-}
-
-.mood-orb-btn.is-active .mood-orb-sphere {
-  box-shadow:
-    inset -8px -10px 18px rgba(0, 0, 0, 0.42),
-    inset 5px 5px 14px rgba(255, 255, 255, 0.45),
-    0 0 42px hsla(var(--orb-h), 90%, 66%, 0.55);
-}
-
-@keyframes orbFloat {
-  0%, 100% {
-    margin-top: 0px;
-  }
-  50% {
-    margin-top: -5px;
-  }
-}
-
-.mood-orb-label {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--text);
-}
-
-.mood-orb-en {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-top: -8px;
-}
-
-.hero-response-bar {
-  margin-top: 30px;
-  padding: 18px 22px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--hairline);
-  background: rgba(255, 255, 255, 0.025);
+.hero-vent-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 10px;
+  margin-bottom: 12px;
 }
 
-.hero-typewriter {
+.hero-vent-textarea {
+  width: 100%;
+  min-height: 92px;
+  resize: none;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  background: rgba(0, 0, 0, 0.28);
+  padding: 14px 16px;
   font-family: var(--font-serif);
-  font-size: clamp(18px, 2.2vw, 24px);
+  font-size: 17px;
+  line-height: 1.7;
   color: var(--text);
-  min-height: 1.5em;
+  outline: none;
+  transition: border-color 0.2s ease, opacity 0.5s ease;
 }
 
-.hero-cursor-blink {
-  display: inline-block;
-  width: 2px;
-  height: 1em;
-  margin-left: 4px;
-  background: var(--accent);
-  vertical-align: -2px;
-  animation: caretBlink 1s step-end infinite;
+.hero-vent-textarea:focus {
+  border-color: hsla(var(--accent-h), 55%, 70%, 0.6);
 }
 
-@keyframes caretBlink {
-  0%, 49% { opacity: 1; }
-  50%, 100% { opacity: 0; }
+.hero-vent-textarea.is-burning {
+  opacity: 0.08;
 }
 
-.hero-stats-row {
-  margin-top: 24px;
+.hero-vent-footer {
+  margin-top: 14px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 24px;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hero-vent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-burn-quote {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-left: 2px solid var(--accent);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  color: var(--text);
+}
+
+/* Whisper quote strip */
+.hero-whisper-bar {
+  margin-top: 22px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hairline);
+  background: rgba(255, 255, 255, 0.02);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.hero-whisper-text {
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  color: rgba(236, 236, 239, 0.88);
+  max-width: 68ch;
+}
+
+.hero-whisper-author {
+  margin-left: 10px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.hero-stats-row {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.1em;
@@ -176,20 +160,9 @@
   font-weight: 500;
 }
 
-@media (max-width: 960px) {
-  .mood-orbs-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 520px) {
-  .mood-orbs-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mood-orb-sphere {
-    animation: none;
+@media (max-width: 640px) {
+  .hero-vent-actions {
+    width: 100%;
+    justify-content: flex-end;
   }
 }

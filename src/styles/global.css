@@ -80,6 +80,7 @@ a {
 
 .section {
   position: relative;
+  scroll-margin-top: 84px;
   padding: clamp(72px, 10vw, 128px) 0;
   border-top: 1px solid var(--hairline);
 }
