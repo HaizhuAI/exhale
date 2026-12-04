@@ -1,0 +1,90 @@
+import { useEffect, useState } from 'react';
+import { useMood } from '../lib/MoodContext';
+import './Nav.css';
+
+const SECTIONS = [
+  { id: 'mood', index: '01', label: '心情' },
+  { id: 'wall', index: '02', label: '树洞墙' },
+  { id: 'games', index: '03', label: '解压室' },
+  { id: 'sound', index: '04', label: '声音' },
+];
+
+export function Nav() {
+  const { mood } = useMood();
+  const [activeId, setActiveId] = useState('mood');
+  const [clock, setClock] = useState(() => formatNow());
+
+  useEffect(() => {
+    const id = window.setInterval(() => setClock(formatNow()), 1000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  useEffect(() => {
+    const elements = SECTIONS.map((s) => document.getElementById(s.id)).filter(
+      (el): el is HTMLElement => Boolean(el),
+    );
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target.id) {
+          setActiveId(visible[0].target.id);
+        }
+      },
+      { rootMargin: '-25% 0px -50% 0px', threshold: [0.15, 0.35, 0.6] },
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <header className="top-nav glass">
+      <div className="shell top-nav-inner">
+        <a href="#mood" className="nav-brand" data-cursor="hover">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" stroke="var(--accent)" strokeOpacity="0.4" strokeDasharray="2 2" />
+            <circle cx="12" cy="12" r="5" stroke="var(--accent)" strokeWidth="1.4" />
+            <circle cx="12" cy="12" r="1.8" fill="var(--accent)" />
+          </svg>
+          <span className="nav-brand-en">EXHALE</span>
+          <span className="nav-brand-zh">· 呼出</span>
+        </a>
+
+        <nav className="nav-links" aria-label="主导航">
+          {SECTIONS.map((s) => (
+            <a
+              key={s.id}
+              href={`#${s.id}`}
+              className={`nav-link ${activeId === s.id ? 'is-active' : ''}`}
+              data-cursor="hover"
+            >
+              <span className="nav-link-idx">{s.index}</span>
+              <span>{s.label}</span>
+            </a>
+          ))}
+        </nav>
+
+        <div className="nav-right">
+          <span className="nav-clock">{clock}</span>
+          <a href="#mood" className="nav-mood-chip" data-cursor="hover">
+            <span className="nav-mood-dot" />
+            <span>{mood.label}</span>
+            <span className="nav-mood-en">{mood.en}</span>
+          </a>
+        </div>
+      </div>
+    </header>
+  );
+}
+
+function formatNow(): string {
+  const d = new Date();
+  const h = String(d.getHours()).padStart(2, '0');
+  const m = String(d.getMinutes()).padStart(2, '0');
+  const s = String(d.getSeconds()).padStart(2, '0');
+  return `${h}:${m}:${s}`;
+}

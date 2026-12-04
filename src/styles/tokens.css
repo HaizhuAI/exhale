@@ -1,0 +1,34 @@
+@property --accent-h {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 190;
+}
+
+:root {
+  --bg: #07070a;
+  --bg-elev: #0e0e14;
+  --surface: rgba(255, 255, 255, 0.04);
+  --surface-hover: rgba(255, 255, 255, 0.075);
+  --hairline: rgba(255, 255, 255, 0.08);
+  --hairline-strong: rgba(255, 255, 255, 0.16);
+  --text: #ececef;
+  --muted: #8a8a93;
+  --subtle: #575761;
+
+  --accent-h: 190;
+  --accent: hsl(var(--accent-h) 80% 65%);
+  --accent-dim: hsl(var(--accent-h) 60% 42%);
+  --accent-soft: hsla(var(--accent-h), 80%, 65%, 0.15);
+  --accent-glow: hsla(var(--accent-h), 85%, 65%, 0.34);
+
+  --font-sans: "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-serif: "Instrument Serif", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  transition: --accent-h 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
