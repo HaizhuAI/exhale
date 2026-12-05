@@ -26,7 +26,7 @@
   padding: 8px 14px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--hairline);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--input-bg);
   font-family: var(--font-mono);
   font-size: 12px;
   color: var(--text);
@@ -39,8 +39,8 @@
 }
 
 .wall-search:focus {
-  border-color: hsla(var(--accent-h), 80%, 65%, 0.55);
-  background: rgba(255, 255, 255, 0.055);
+  border-color: var(--btn-primary-border);
+  background: var(--surface-hover);
 }
 
 .wall-masonry {
@@ -59,15 +59,14 @@
   position: relative;
   border-radius: 14px;
   border: 1px solid var(--hairline);
-  border-top: 2px solid hsla(var(--note-h), 80%, 66%, 0.72);
+  border-top: 2px solid hsla(var(--note-h), 72%, var(--note-dot-l), 0.78);
   padding: 24px 20px 18px;
-  background: linear-gradient(
-    165deg,
-    var(--note-tint, rgba(255, 255, 255, 0.04)) 0%,
-    rgba(16, 16, 22, 0.92) 52%,
-    rgba(11, 11, 16, 0.95) 100%
-  );
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+  background:
+    linear-gradient(165deg, var(--note-tint, rgba(255, 255, 255, 0.04)) 0%, transparent 56%),
+    var(--note-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--card-shadow);
   transition:
     transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.25s ease,
@@ -78,7 +77,7 @@
 
 .note-card:hover {
   border-color: var(--hairline-strong);
-  box-shadow: 0 22px 52px rgba(0, 0, 0, 0.58);
+  box-shadow: var(--card-shadow-hover);
 }
 
 .note-tape {
@@ -88,13 +87,8 @@
   width: 58px;
   height: 14px;
   border-radius: 2px;
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.14),
-    rgba(255, 255, 255, 0.24),
-    rgba(255, 255, 255, 0.12)
-  );
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: var(--tape-bg);
+  border: 1px solid var(--tape-border);
   pointer-events: none;
   z-index: 2;
 }
@@ -170,7 +164,7 @@
   font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: 0.08em;
-  color: hsl(var(--note-h), 80%, 72%);
+  color: hsl(var(--note-h), 64%, var(--note-tag-l));
   white-space: nowrap;
 }
 
@@ -178,7 +172,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: hsl(var(--note-h), 80%, 66%);
+  background: hsl(var(--note-h), 72%, var(--note-dot-l));
   flex-shrink: 0;
 }
 
@@ -197,7 +191,7 @@
   padding: 5px 10px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--hairline);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--surface);
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--muted);
@@ -207,21 +201,21 @@
 }
 
 .note-action-btn:hover {
-  color: var(--text);
+  color: var(--text-strong);
   border-color: var(--hairline-strong);
-  background: rgba(255, 255, 255, 0.07);
+  background: var(--surface-hover);
 }
 
 .note-action-btn.is-hugged {
-  color: #ffb4c4;
-  border-color: rgba(255, 130, 160, 0.45);
-  background: rgba(255, 130, 160, 0.12);
+  color: var(--hug-color);
+  border-color: var(--hug-border);
+  background: var(--hug-bg);
 }
 
 .note-action-btn.is-burn:hover {
-  color: #ff9a62;
-  border-color: rgba(255, 130, 72, 0.45);
-  background: rgba(255, 110, 56, 0.12);
+  color: var(--burn-hover);
+  border-color: var(--burn-hover-border);
+  background: var(--burn-hover-bg);
 }
 
 .hug-burst {
@@ -283,7 +277,7 @@
   position: fixed;
   inset: 0;
   z-index: 650;
-  background: rgba(4, 4, 8, 0.72);
+  background: var(--modal-scrim);
   backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
@@ -329,9 +323,9 @@
 }
 
 .modal-close:hover {
-  color: var(--text);
+  color: var(--text-strong);
   border-color: var(--hairline-strong);
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--surface-hover);
 }
 
 .composer-textarea {
@@ -341,17 +335,17 @@
   padding: 16px;
   border-radius: var(--radius-md);
   border: 1px solid var(--hairline);
-  background: rgba(0, 0, 0, 0.28);
+  background: var(--input-bg);
   font-family: var(--font-serif);
   font-size: 16.5px;
   line-height: 1.7;
-  color: var(--text);
+  color: var(--text-strong);
   outline: none;
   transition: border-color 0.2s ease;
 }
 
 .composer-textarea:focus {
-  border-color: hsla(var(--accent-h), 80%, 65%, 0.6);
+  border-color: var(--btn-primary-border);
 }
 
 .composer-count {
@@ -391,7 +385,7 @@
 
 .swatch-btn.is-active {
   transform: scale(1.14);
-  box-shadow: 0 0 0 2px #07070a, 0 0 0 3.5px var(--accent);
+  box-shadow: 0 0 0 2px var(--swatch-ring-bg), 0 0 0 3.5px var(--accent);
 }
 
 .anon-row {
@@ -401,7 +395,7 @@
   padding: 10px 14px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--hairline);
-  background: rgba(255, 255, 255, 0.025);
+  background: var(--surface-subtle);
   font-family: var(--font-mono);
   font-size: 12px;
 }
@@ -409,7 +403,7 @@
 .composer-error {
   margin-top: 12px;
   font-size: 12.5px;
-  color: #ff8c8c;
+  color: var(--error-color);
 }
 
 .composer-footer {

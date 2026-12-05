@@ -13,6 +13,7 @@ import { Playlist } from './components/player/Playlist';
 import { Wall } from './components/wall/Wall';
 import { generateAnonName } from './lib/anon';
 import { getHuggedSet, notesStore, type NewNote, type Note } from './lib/notes';
+import { SceneProvider } from './lib/SceneContext';
 
 function ExhaleShell() {
   const { enterWithAudio, enterMuted, setControllerOpen } = usePlayer();
@@ -164,8 +165,10 @@ function ExhaleShell() {
 
 export default function App() {
   return (
-    <PlayerProvider>
-      <ExhaleShell />
-    </PlayerProvider>
+    <SceneProvider>
+      <PlayerProvider>
+        <ExhaleShell />
+      </PlayerProvider>
+    </SceneProvider>
   );
 }

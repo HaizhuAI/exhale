@@ -1,35 +1,41 @@
 import { useEffect, useRef } from 'react';
 import { engine } from '../audio/engine';
-import { usePlayer } from '../audio/PlayerContext';
+import { useScene } from '../lib/SceneContext';
+import { resolveSceneUrl, type ParticleMode, type SceneTheme } from '../lib/scenes';
+import './Backdrop.css';
 
-interface BlobNode {
-  bx: number;
-  by: number;
-  vx: number;
-  vy: number;
-  radiusRatio: number;
-  hueOffset: number;
-  phase: number;
-}
-
-interface DustParticle {
+interface Particle {
   x: number;
   y: number;
   vx: number;
   vy: number;
   r: number;
+  len: number;
   alpha: number;
   phase: number;
 }
 
 export function Backdrop() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const { currentTrack } = usePlayer();
-  const targetHueRef = useRef(currentTrack.hue);
+  const { scene, scenes } = useScene();
+
+  const sceneStateRef = useRef<{
+    hue: number;
+    theme: SceneTheme;
+    mode: ParticleMode;
+  }>({
+    hue: scene.hue,
+    theme: scene.theme,
+    mode: scene.particleMode,
+  });
 
   useEffect(() => {
-    targetHueRef.current = currentTrack.hue;
-  }, [currentTrack.hue]);
+    sceneStateRef.current = {
+      hue: scene.hue,
+      theme: scene.theme,
+      mode: scene.particleMode,
+    };
+  }, [scene]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -39,7 +45,7 @@ export function Backdrop() {
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isMobile = window.innerWidth < 768;
-    const particleCount = reducedMotion ? 16 : isMobile ? 36 : 72;
+    const particleCount = reducedMotion ? 16 : isMobile ? 38 : 68;
 
     let width = window.innerWidth;
     let height = window.innerHeight;
@@ -60,20 +66,14 @@ export function Backdrop() {
     const ro = new ResizeObserver(resize);
     ro.observe(document.documentElement);
 
-    const blobs: BlobNode[] = [
-      { bx: 0.24, by: 0.24, vx: 0.014, vy: 0.011, radiusRatio: 0.46, hueOffset: 0, phase: 0 },
-      { bx: 0.78, by: 0.34, vx: -0.011, vy: 0.016, radiusRatio: 0.42, hueOffset: 18, phase: 1.7 },
-      { bx: 0.52, by: 0.8, vx: 0.009, vy: -0.013, radiusRatio: 0.48, hueOffset: -16, phase: 3.1 },
-      { bx: 0.16, by: 0.72, vx: 0.012, vy: -0.008, radiusRatio: 0.34, hueOffset: 30, phase: 4.5 },
-    ];
-
-    const particles: DustParticle[] = Array.from({ length: particleCount }, () => ({
+    const particles: Particle[] = Array.from({ length: particleCount }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.2,
-      vy: -0.1 - Math.random() * 0.22,
-      r: 0.65 + Math.random() * 1.4,
-      alpha: 0.12 + Math.random() * 0.28,
+      vx: (Math.random() - 0.5) * 0.28,
+      vy: -0.14 - Math.random() * 0.28,
+      r: 0.9 + Math.random() * 2.2,
+      len: 10 + Math.random() * 14,
+      alpha: 0.16 + Math.random() * 0.34,
       phase: Math.random() * Math.PI * 2,
     }));
 
@@ -88,7 +88,7 @@ export function Backdrop() {
     };
     window.addEventListener('pointermove', onPointerMove, { passive: true });
 
-    let currentHue = targetHueRef.current;
+    let currentHue = sceneStateRef.current.hue;
     let smoothEnergy = 0;
     let rafId = 0;
     let lastTime = performance.now();
@@ -102,11 +102,12 @@ export function Backdrop() {
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
       const t = now * 0.001;
+      const { hue, theme, mode } = sceneStateRef.current;
 
-      let hueDiff = targetHueRef.current - currentHue;
+      let hueDiff = hue - currentHue;
       if (hueDiff > 180) hueDiff -= 360;
       if (hueDiff < -180) hueDiff += 360;
-      currentHue = (currentHue + hueDiff * Math.min(1, dt * 1.8) + 360) % 360;
+      currentHue = (currentHue + hueDiff * Math.min(1, dt * 2.4) + 360) % 360;
 
       smoothX += (mouseX - smoothX) * 0.04;
       smoothY += (mouseY - smoothY) * 0.04;
@@ -114,52 +115,83 @@ export function Backdrop() {
       smoothEnergy += (rawEnergy - smoothEnergy) * 0.12;
 
       ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = '#07070a';
-      ctx.fillRect(0, 0, width, height);
 
-      const minDim = Math.max(width, height);
-      const pointerShiftX = (smoothX - 0.5) * 80;
-      const pointerShiftY = (smoothY - 0.5) * 60;
+      // Subtle atmospheric sun/moon glow reactive to pointer & music
+      const glowX = width * (0.38 + smoothX * 0.24);
+      const glowY = height * (0.2 + smoothY * 0.16);
+      const glowRadius = Math.max(width, height) * (0.48 + smoothEnergy * 0.12);
+      const glowGrad = ctx.createRadialGradient(glowX, glowY, 0, glowX, glowY, glowRadius);
 
-      ctx.save();
-      ctx.globalCompositeOperation = 'screen';
-
-      for (const b of blobs) {
-        const driftX = reducedMotion ? 0 : Math.sin(t * 0.16 + b.phase) * 0.08;
-        const driftY = reducedMotion ? 0 : Math.cos(t * 0.14 + b.phase * 1.3) * 0.07;
-        const cx = (b.bx + driftX) * width + pointerShiftX * (b.hueOffset === 0 ? 1 : 0.5);
-        const cy = (b.by + driftY) * height + pointerShiftY * (b.hueOffset === 0 ? 1 : 0.5);
-        const radius = minDim * b.radiusRatio * (1 + smoothEnergy * 0.18);
-
-        const hue = (currentHue + b.hueOffset + 360) % 360;
-        const alpha = 0.095 + smoothEnergy * 0.08;
-
-        const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
-        grad.addColorStop(0, `hsla(${hue}, 56%, 52%, ${alpha.toFixed(3)})`);
-        grad.addColorStop(0.45, `hsla(${hue}, 48%, 38%, ${(alpha * 0.42).toFixed(3)})`);
-        grad.addColorStop(1, `hsla(${hue}, 45%, 24%, 0)`);
-
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-        ctx.fill();
+      if (theme === 'light') {
+        glowGrad.addColorStop(0, `hsla(${currentHue}, 45%, 99%, ${(0.34 + smoothEnergy * 0.14).toFixed(3)})`);
+        glowGrad.addColorStop(0.55, `hsla(${currentHue}, 40%, 92%, 0.12)`);
+        glowGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      } else {
+        glowGrad.addColorStop(0, `hsla(${currentHue}, 62%, 56%, ${(0.12 + smoothEnergy * 0.1).toFixed(3)})`);
+        glowGrad.addColorStop(0.5, `hsla(${currentHue}, 52%, 38%, 0.05)`);
+        glowGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
       }
-      ctx.restore();
+      ctx.fillStyle = glowGrad;
+      ctx.fillRect(0, 0, width, height);
 
       for (const p of particles) {
         if (!reducedMotion) {
-          p.x += p.vx * (1 + smoothEnergy * 1.4);
-          p.y += p.vy * (1 + smoothEnergy * 1.4);
-          if (p.y < -10) p.y = height + 10;
-          if (p.x < -10) p.x = width + 10;
-          if (p.x > width + 10) p.x = -10;
+          const boost = 1 + smoothEnergy * 1.4;
+          if (mode === 'rain') {
+            p.x -= 0.75 * boost;
+            p.y += (5.2 + p.r * 1.5) * boost;
+            if (p.y > height + 24) {
+              p.y = -24;
+              p.x = Math.random() * width;
+            }
+            if (p.x < -20) p.x = width + 20;
+          } else if (mode === 'breeze') {
+            p.x += (0.42 + Math.sin(t * 0.5 + p.phase) * 0.16) * boost;
+            p.y += (-0.18 + Math.cos(t * 0.4 + p.phase) * 0.1) * boost;
+          } else {
+            p.x += (p.vx + Math.sin(t * 0.6 + p.phase) * 0.12) * boost;
+            p.y += p.vy * boost;
+          }
+
+          if (mode !== 'rain') {
+            if (p.y < -16) p.y = height + 16;
+            if (p.y > height + 16) p.y = -16;
+            if (p.x < -16) p.x = width + 16;
+            if (p.x > width + 16) p.x = -16;
+          }
         }
-        const twinkle = 0.7 + Math.sin(t * 1.3 + p.phase) * 0.3;
-        const a = Math.min(0.75, p.alpha * twinkle + smoothEnergy * 0.22);
-        ctx.fillStyle = `hsla(${currentHue}, 60%, 76%, ${a.toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r * (1 + smoothEnergy * 0.35), 0, Math.PI * 2);
-        ctx.fill();
+
+        const twinkle = 0.68 + Math.sin(t * 1.35 + p.phase) * 0.32;
+        const a = Math.min(0.72, p.alpha * twinkle + smoothEnergy * 0.16);
+
+        if (mode === 'rain') {
+          ctx.strokeStyle = `hsla(${currentHue}, 64%, 84%, ${(a * 0.65).toFixed(3)})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p.x + 2.4, p.y - p.len);
+          ctx.stroke();
+        } else if (mode === 'breeze') {
+          ctx.fillStyle = `rgba(255, 255, 255, ${(a * 0.95).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * (1.25 + smoothEnergy * 0.3), 0, Math.PI * 2);
+          ctx.fill();
+        } else if (mode === 'warm') {
+          ctx.fillStyle = `hsla(38, 86%, 86%, ${(a * 0.85).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * (1.2 + smoothEnergy * 0.35), 0, Math.PI * 2);
+          ctx.fill();
+        } else if (mode === 'motes') {
+          ctx.fillStyle = `rgba(255, 255, 255, ${(a * 0.9).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * (1.1 + smoothEnergy * 0.35), 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = `hsla(${currentHue}, 70%, 82%, ${a.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * (0.9 + smoothEnergy * 0.3), 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
 
       rafId = requestAnimationFrame(draw);
@@ -184,15 +216,18 @@ export function Backdrop() {
   }, []);
 
   return (
-    <canvas
-      ref={canvasRef}
-      aria-hidden="true"
-      style={{
-        position: 'fixed',
-        inset: 0,
-        zIndex: 0,
-        pointerEvents: 'none',
-      }}
-    />
+    <div className="backdrop-root" aria-hidden="true">
+      {scenes.map((s) => (
+        <img
+          key={s.id}
+          src={resolveSceneUrl(s.image)}
+          alt=""
+          className={`backdrop-photo ${s.id === scene.id ? 'is-active' : ''}`}
+          loading={s.id === scene.id || s.id === 'mist-lake' ? 'eager' : 'lazy'}
+        />
+      ))}
+      <div className="backdrop-scrim" style={{ background: scene.scrim }} />
+      <canvas ref={canvasRef} className="backdrop-canvas" />
+    </div>
   );
 }

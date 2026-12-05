@@ -53,7 +53,9 @@ export function Visualizer({
         const bh = Math.max(2, level * height);
         const x = i * step;
         const y = (height - bh) / 2;
-        ctx.fillStyle = `hsla(${hue}, 82%, 68%, ${isPlaying ? 0.85 : 0.3})`;
+        const isLight = document.documentElement.dataset.theme === 'light';
+        const lightness = isLight ? '36%' : '68%';
+        ctx.fillStyle = `hsla(${hue}, 64%, ${lightness}, ${isPlaying ? 0.85 : 0.35})`;
         ctx.fillRect(x, y, barW, bh);
       }
 

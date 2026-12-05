@@ -10,6 +10,8 @@ import {
   sanitizeNoteText,
 } from '../lib/filter';
 import type { Note } from '../lib/notes';
+import { useScene } from '../lib/SceneContext';
+import { resolveSceneUrl } from '../lib/scenes';
 import { Annot } from './Annot';
 import './Hero.css';
 
@@ -21,7 +23,7 @@ interface HeroProps {
 }
 
 const VENT_COMFORT_LINES = [
-  '它已经化成今夜的一阵烟，你可以松一口气了。',
+  '它已经化成一阵轻烟消散了，你可以松一口气了。',
   '不说给任何人听也没关系，火光接住了这句心事。',
   '把沉重留给刚才，把轻盈留给接下来的呼吸。',
   '此刻过去了，你依然稳稳地站在这里。',
@@ -29,6 +31,7 @@ const VENT_COMFORT_LINES = [
 
 export function Hero({ notes, totalHugs, onQuickPost, onOpenMusic }: HeroProps) {
   const { currentTrack, isPlaying } = usePlayer();
+  const { scene, togglePicker } = useScene();
 
   const [ventText, setVentText] = useState('');
   const [burning, setBurning] = useState(false);
@@ -159,14 +162,17 @@ export function Hero({ notes, totalHugs, onQuickPost, onOpenMusic }: HeroProps) 
         <div className="hero-top-meta">
           <div className="section-index">01 / 沉浸序幕</div>
           <span className="mono-label">
-            SANCTUARY // {currentTrack.name} · {isPlaying ? 'ON AIR' : 'STANDBY'}
+            SANCTUARY // {scene.en.toUpperCase()} · {currentTrack.name} ·{' '}
+            {isPlaying ? 'ON AIR' : 'STANDBY'}
           </span>
         </div>
 
         <h1 className="hero-headline">
-          把说不出口的，交给今夜。
+          {scene.theme === 'light' ? '把说不出口的，交给风与光。' : '把说不出口的，交给今夜。'}
           <span className="hero-headline-en">
-            Leave the unspoken to the night.
+            {scene.theme === 'light'
+              ? 'Leave the unspoken to the light.'
+              : 'Leave the unspoken to the night.'}
           </span>
         </h1>
 
@@ -246,6 +252,28 @@ export function Hero({ notes, totalHugs, onQuickPost, onOpenMusic }: HeroProps) 
           <span>
             共鸣拥抱 <strong className="hero-stat-val">{totalHugs}</strong>
           </span>
+          <button
+            type="button"
+            className="btn-pill"
+            style={{ padding: '5px 12px 5px 7px', fontSize: 11 }}
+            onClick={togglePicker}
+            data-scene-trigger="true"
+            data-cursor="hover"
+          >
+            <img
+              src={resolveSceneUrl(scene.image)}
+              alt=""
+              aria-hidden="true"
+              style={{
+                width: 16,
+                height: 16,
+                borderRadius: '50%',
+                objectFit: 'cover',
+                border: '1px solid var(--hairline-strong)',
+              }}
+            />
+            <span>场景：{scene.name} · 切换</span>
+          </button>
           <button
             type="button"
             className="btn-pill"

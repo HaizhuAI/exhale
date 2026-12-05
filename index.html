@@ -4,12 +4,24 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/exhale/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#07070a" />
+    <meta name="theme-color" content="#e4eeec" />
     <meta
       name="description"
-      content="EXHALE · 呼出 — 沉浸式情绪释放空间：匿名树洞便利贴墙、解压小游戏、生成式氛围音乐与自定义歌单。"
+      content="EXHALE · 呼出 — 沉浸式情绪释放空间：多场景清新光影、匿名树洞便利贴墙、趣味解压小游戏与氛围声景。"
     />
     <title>EXHALE · 呼出 — 情绪释放空间</title>
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem('exhale.scene.v1');
+          var isDark = s === 'rain-dusk' || s === 'starlight-night';
+          document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+          if (s) document.documentElement.dataset.scene = s;
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

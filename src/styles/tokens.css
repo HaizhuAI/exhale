@@ -1,25 +1,148 @@
 @property --accent-h {
   syntax: '<number>';
   inherits: true;
-  initial-value: 190;
+  initial-value: 174;
 }
 
 :root {
+  color-scheme: dark;
+
   --bg: #07070a;
   --bg-elev: #0e0e14;
   --surface: rgba(255, 255, 255, 0.04);
-  --surface-hover: rgba(255, 255, 255, 0.075);
-  --hairline: rgba(255, 255, 255, 0.08);
-  --hairline-strong: rgba(255, 255, 255, 0.16);
-  --text: #ececef;
-  --muted: #8a8a93;
-  --subtle: #575761;
+  --surface-hover: rgba(255, 255, 255, 0.08);
+  --surface-subtle: rgba(255, 255, 255, 0.025);
+  --hairline: rgba(255, 255, 255, 0.09);
+  --hairline-strong: rgba(255, 255, 255, 0.18);
 
-  --accent-h: 195;
-  --accent: hsl(var(--accent-h) 54% 70%);
-  --accent-dim: hsl(var(--accent-h) 44% 44%);
-  --accent-soft: hsla(var(--accent-h), 52%, 68%, 0.12);
-  --accent-glow: hsla(var(--accent-h), 58%, 68%, 0.28);
+  --text: #ececef;
+  --text-strong: #ffffff;
+  --muted: #9a9aa6;
+  --subtle: #656572;
+
+  --accent-h: 210;
+  --accent: hsl(var(--accent-h) 58% 72%);
+  --accent-dim: hsl(var(--accent-h) 44% 46%);
+  --accent-soft: hsla(var(--accent-h), 55%, 68%, 0.14);
+  --accent-glow: hsla(var(--accent-h), 60%, 68%, 0.3);
+
+  --btn-primary-bg: hsla(var(--accent-h), 74%, 64%, 0.16);
+  --btn-primary-border: hsla(var(--accent-h), 78%, 68%, 0.56);
+  --btn-primary-text: #ffffff;
+  --btn-primary-shadow: 0 0 24px hsla(var(--accent-h), 78%, 65%, 0.2);
+
+  --glass-bg: linear-gradient(
+    155deg,
+    rgba(16, 20, 30, 0.72) 0%,
+    rgba(12, 15, 24, 0.86) 100%
+  );
+  --glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 24px 60px rgba(0, 0, 0, 0.52);
+
+  --card-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(14, 15, 20, 0.86));
+  --card-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+  --card-shadow-hover: 0 24px 52px rgba(0, 0, 0, 0.58);
+
+  --input-bg: rgba(0, 0, 0, 0.3);
+  --modal-scrim: rgba(4, 4, 8, 0.72);
+  --toast-bg: rgba(14, 15, 22, 0.9);
+  --toast-shadow: 0 12px 36px rgba(0, 0, 0, 0.52);
+
+  --scrollbar-thumb: rgba(255, 255, 255, 0.16);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.28);
+  --grain-opacity: 0.05;
+
+  --note-bg: rgba(14, 15, 21, 0.88);
+  --note-tag-l: 72%;
+  --note-dot-l: 66%;
+  --tape-bg: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.14),
+    rgba(255, 255, 255, 0.24),
+    rgba(255, 255, 255, 0.12)
+  );
+  --tape-border: rgba(255, 255, 255, 0.16);
+  --hug-color: #ffb4c4;
+  --hug-bg: rgba(255, 130, 160, 0.12);
+  --hug-border: rgba(255, 130, 160, 0.45);
+  --burn-hover: #ff9a62;
+  --burn-hover-bg: rgba(255, 110, 56, 0.12);
+  --burn-hover-border: rgba(255, 130, 72, 0.45);
+  --swatch-ring-bg: #07070a;
+  --error-color: #ff8c8c;
+
+  --numeral-color: rgba(255, 255, 255, 0.085);
+  --numeral-hover: hsla(var(--accent-h), 55%, 74%, 0.24);
+  --stage-bg: rgba(8, 8, 12, 0.72);
+  --paper-slip-bg: linear-gradient(170deg, rgba(255, 255, 255, 0.08), rgba(20, 20, 26, 0.9));
+  --paper-slip-border: rgba(255, 255, 255, 0.16);
+  --furnace-text: rgba(255, 178, 126, 0.88);
+  --smash-bg: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.08), rgba(10, 12, 18, 0.92));
+  --jar-border: rgba(255, 255, 255, 0.26);
+  --jar-bg: rgba(255, 255, 255, 0.03);
+  --jar-meter-bg: rgba(255, 255, 255, 0.09);
+  --bubble-bg: radial-gradient(
+    circle at 32% 28%,
+    rgba(255, 255, 255, 0.28) 0%,
+    hsla(var(--accent-h), 75%, 62%, 0.16) 52%,
+    rgba(0, 0, 0, 0.3) 100%
+  );
+  --bubble-border: hsla(var(--accent-h), 75%, 72%, 0.34);
+  --bubble-shadow:
+    inset 0 2px 6px rgba(255, 255, 255, 0.24),
+    0 4px 10px rgba(0, 0, 0, 0.45);
+
+  --intro-bg-solid: #06080f;
+  --intro-bg: radial-gradient(circle at 50% 42%, hsl(var(--accent-h) 48% 11%) 0%, #050508 72%);
+  --intro-floor-dot: rgba(255, 255, 255, 0.22);
+  --intro-wire-stroke: hsla(var(--accent-h), 82%, 70%, 0.52);
+  --intro-block-bg: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.13) 0%,
+    hsla(var(--accent-h), 72%, 60%, 0.08) 55%,
+    rgba(12, 14, 22, 0.55) 100%
+  );
+  --intro-block-border: hsla(var(--accent-h), 82%, 75%, 0.36);
+  --intro-block-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.25) inset,
+    0 8px 0 rgba(12, 14, 22, 0.75),
+    0 14px 0 rgba(8, 10, 16, 0.65),
+    0 28px 56px rgba(0, 0, 0, 0.68),
+    0 0 36px hsla(var(--accent-h), 85%, 62%, 0.2);
+  --intro-title-color: #ffffff;
+  --intro-cta-bg: linear-gradient(
+    135deg,
+    hsla(var(--accent-h), 80%, 60%, 0.26),
+    rgba(255, 255, 255, 0.06)
+  );
+  --intro-cta-border: hsla(var(--accent-h), 85%, 70%, 0.65);
+  --intro-cta-color: #ffffff;
+  --intro-cta-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 12px 42px hsla(var(--accent-h), 80%, 50%, 0.25);
+
+  --ios-card-bg: #0d0e14;
+  --ios-card-glass: rgba(13, 14, 20, 0.9);
+  --ios-card-border: rgba(255, 255, 255, 0.18);
+  --ios-card-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 28px 70px rgba(0, 0, 0, 0.8),
+    0 0 48px hsla(var(--disc-h, 195), 55%, 50%, 0.16);
+  --ios-ambient-opacity: 0.42;
+  --ios-ambient-filter: blur(44px) saturate(1.3) brightness(0.45);
+  --ios-text: #ffffff;
+  --ios-muted: rgba(255, 255, 255, 0.64);
+  --ios-subtle: rgba(255, 255, 255, 0.1);
+  --ios-subtle-hover: rgba(255, 255, 255, 0.16);
+  --ios-range-fill: rgba(255, 255, 255, 0.88);
+  --ios-range-track: rgba(255, 255, 255, 0.16);
+  --ios-thumb-bg: #ffffff;
+  --ios-play-bg: rgba(255, 255, 255, 0.94);
+  --ios-play-color: #0b0c10;
+  --ios-fab-bg: #101116;
+  --ios-fab-border: rgba(255, 255, 255, 0.22);
+  --ios-fab-tip-bg: rgba(16, 17, 23, 0.86);
 
   --font-sans: "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
   --font-serif: "Instrument Serif", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
@@ -30,5 +153,155 @@
   --radius-lg: 20px;
   --radius-pill: 999px;
 
-  transition: --accent-h 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: --accent-h 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #e7f0ee;
+  --bg-elev: #f5f9f8;
+  --surface: rgba(255, 255, 255, 0.56);
+  --surface-hover: rgba(255, 255, 255, 0.82);
+  --surface-subtle: rgba(255, 255, 255, 0.44);
+  --hairline: rgba(18, 34, 42, 0.11);
+  --hairline-strong: rgba(18, 34, 42, 0.22);
+
+  --text: #16222a;
+  --text-strong: #0d161c;
+  --muted: #51616b;
+  --subtle: #788892;
+
+  --accent: hsl(var(--accent-h) 48% 34%);
+  --accent-dim: hsl(var(--accent-h) 44% 26%);
+  --accent-soft: hsla(var(--accent-h), 54%, 44%, 0.14);
+  --accent-glow: hsla(var(--accent-h), 58%, 48%, 0.22);
+
+  --btn-primary-bg: hsl(var(--accent-h) 44% 28%);
+  --btn-primary-border: hsl(var(--accent-h) 48% 23%);
+  --btn-primary-text: #ffffff;
+  --btn-primary-shadow: 0 8px 22px hsla(var(--accent-h), 44%, 28%, 0.24);
+
+  --glass-bg: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(244, 249, 248, 0.91) 100%
+  );
+  --glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 20px 50px rgba(18, 34, 42, 0.12);
+
+  --card-bg: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.84),
+    rgba(246, 250, 250, 0.76)
+  );
+  --card-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 10px 28px rgba(18, 34, 42, 0.08);
+  --card-shadow-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 20px 44px rgba(18, 34, 42, 0.14);
+
+  --input-bg: rgba(255, 255, 255, 0.72);
+  --modal-scrim: rgba(16, 28, 36, 0.34);
+  --toast-bg: rgba(252, 254, 254, 0.94);
+  --toast-shadow: 0 12px 32px rgba(18, 34, 42, 0.16);
+
+  --scrollbar-thumb: rgba(18, 34, 42, 0.18);
+  --scrollbar-thumb-hover: rgba(18, 34, 42, 0.32);
+  --grain-opacity: 0.026;
+
+  --note-bg: rgba(255, 255, 255, 0.8);
+  --note-tag-l: 34%;
+  --note-dot-l: 42%;
+  --tape-bg: linear-gradient(
+    90deg,
+    rgba(220, 230, 232, 0.62),
+    rgba(255, 255, 255, 0.86),
+    rgba(214, 226, 228, 0.62)
+  );
+  --tape-border: rgba(18, 34, 42, 0.14);
+  --hug-color: #c23b5d;
+  --hug-bg: rgba(220, 72, 110, 0.11);
+  --hug-border: rgba(220, 72, 110, 0.38);
+  --burn-hover: #c54d17;
+  --burn-hover-bg: rgba(224, 92, 34, 0.1);
+  --burn-hover-border: rgba(224, 92, 34, 0.38);
+  --swatch-ring-bg: #f5f9f8;
+  --error-color: #c53838;
+
+  --numeral-color: rgba(18, 34, 42, 0.09);
+  --numeral-hover: hsla(var(--accent-h), 46%, 34%, 0.25);
+  --stage-bg: rgba(255, 255, 255, 0.72);
+  --paper-slip-bg: linear-gradient(170deg, rgba(255, 255, 255, 0.96), rgba(242, 247, 246, 0.92));
+  --paper-slip-border: rgba(18, 34, 42, 0.14);
+  --furnace-text: #ba4d19;
+  --smash-bg: radial-gradient(
+    circle at 30% 25%,
+    rgba(255, 255, 255, 0.92),
+    rgba(226, 238, 242, 0.78)
+  );
+  --jar-border: rgba(18, 34, 42, 0.26);
+  --jar-bg: rgba(255, 255, 255, 0.56);
+  --jar-meter-bg: rgba(18, 34, 42, 0.09);
+  --bubble-bg: radial-gradient(
+    circle at 32% 28%,
+    rgba(255, 255, 255, 0.95) 0%,
+    hsla(var(--accent-h), 55%, 56%, 0.18) 58%,
+    hsla(var(--accent-h), 42%, 44%, 0.14) 100%
+  );
+  --bubble-border: hsla(var(--accent-h), 52%, 40%, 0.36);
+  --bubble-shadow:
+    inset 0 2px 6px rgba(255, 255, 255, 0.9),
+    0 4px 10px rgba(18, 34, 42, 0.12);
+
+  --intro-bg-solid: #e7f0ee;
+  --intro-bg: radial-gradient(
+    circle at 50% 42%,
+    hsl(var(--accent-h) 34% 96%) 0%,
+    hsl(var(--accent-h) 22% 88%) 76%
+  );
+  --intro-floor-dot: rgba(18, 34, 42, 0.22);
+  --intro-wire-stroke: hsla(var(--accent-h), 48%, 32%, 0.5);
+  --intro-block-bg: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    hsla(var(--accent-h), 40%, 90%, 0.78) 100%
+  );
+  --intro-block-border: hsla(var(--accent-h), 44%, 40%, 0.32);
+  --intro-block-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 8px 0 rgba(18, 34, 42, 0.08),
+    0 14px 0 rgba(18, 34, 42, 0.05),
+    0 24px 48px rgba(18, 34, 42, 0.16);
+  --intro-title-color: #132028;
+  --intro-cta-bg: hsl(var(--accent-h) 44% 28%);
+  --intro-cta-border: hsl(var(--accent-h) 48% 23%);
+  --intro-cta-color: #ffffff;
+  --intro-cta-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 12px 34px hsla(var(--accent-h), 44%, 28%, 0.28);
+
+  --ios-card-bg: #f6faf9;
+  --ios-card-glass: rgba(248, 252, 251, 0.97);
+  --ios-card-border: rgba(18, 34, 42, 0.14);
+  --ios-card-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    0 24px 60px rgba(18, 34, 42, 0.22),
+    0 0 36px hsla(var(--disc-h, 174), 40%, 45%, 0.12);
+  --ios-ambient-opacity: 0.15;
+  --ios-ambient-filter: blur(44px) saturate(1.15) brightness(1.18);
+  --ios-text: #121d24;
+  --ios-muted: rgba(18, 29, 36, 0.62);
+  --ios-subtle: rgba(18, 29, 36, 0.065);
+  --ios-subtle-hover: rgba(18, 29, 36, 0.12);
+  --ios-range-fill: rgba(18, 29, 36, 0.82);
+  --ios-range-track: rgba(18, 29, 36, 0.14);
+  --ios-thumb-bg: #15222a;
+  --ios-play-bg: #16232b;
+  --ios-play-color: #ffffff;
+  --ios-fab-bg: #eff6f5;
+  --ios-fab-border: rgba(255, 255, 255, 0.8);
+  --ios-fab-tip-bg: rgba(255, 255, 255, 0.92);
 }

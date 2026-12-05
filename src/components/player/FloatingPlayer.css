@@ -19,12 +19,13 @@
 .ios-fab-tip {
   padding: 6px 12px;
   border-radius: var(--radius-pill);
-  background: rgba(16, 17, 23, 0.86);
+  background: var(--ios-fab-tip-bg);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--hairline-strong);
   font-size: 12px;
-  color: var(--text);
+  color: var(--text-strong);
+  box-shadow: var(--card-shadow);
   white-space: nowrap;
   opacity: 0;
   transform: translateX(8px);
@@ -43,16 +44,19 @@
   height: 54px;
   border-radius: 50%;
   overflow: hidden;
-  background-color: #101116;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #f4f5f8;
+  background-color: var(--ios-fab-bg);
+  border: 1px solid var(--ios-fab-border);
+  color: #ffffff;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    0 14px 36px rgba(0, 0, 0, 0.65);
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 14px 36px rgba(0, 0, 0, 0.36);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .ios-fab-bg {
@@ -61,23 +65,23 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: brightness(0.54) contrast(1.06);
+  filter: brightness(0.6) contrast(1.06);
   pointer-events: none;
   transition: transform 0.45s ease, filter 0.3s ease;
 }
 
 .ios-fab:hover .ios-fab-bg {
   transform: scale(1.08);
-  filter: brightness(0.64) contrast(1.06);
+  filter: brightness(0.7) contrast(1.06);
 }
 
 .ios-fab:hover {
   transform: scale(1.05);
-  border-color: rgba(255, 255, 255, 0.32);
+  border-color: var(--hairline-strong);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.24),
-    0 18px 44px rgba(0, 0, 0, 0.72),
-    0 0 28px hsla(var(--disc-h, 195), 50%, 60%, 0.22);
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 18px 44px rgba(0, 0, 0, 0.44),
+    0 0 28px hsla(var(--disc-h, 195), 50%, 60%, 0.24);
 }
 
 .ios-fab-bars {
@@ -93,7 +97,7 @@
   width: 2.2px;
   border-radius: 999px;
   background: #ffffff;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
   animation: eqPulse 0.9s ease-in-out infinite alternate;
 }
 
@@ -113,12 +117,12 @@
   border-radius: 28px;
   padding: 16px 20px 18px;
   overflow: hidden;
-  background-color: #0d0e14;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    0 28px 70px rgba(0, 0, 0, 0.8),
-    0 0 48px hsla(var(--disc-h, 195), 55%, 50%, 0.16);
+  background-color: var(--ios-card-bg);
+  background: var(--ios-card-glass);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid var(--ios-card-border);
+  box-shadow: var(--ios-card-shadow);
   transform-origin: bottom right;
 }
 
@@ -128,8 +132,8 @@
   width: calc(100% + 48px);
   height: calc(100% + 48px);
   object-fit: cover;
-  opacity: 0.42;
-  filter: blur(44px) saturate(1.3) brightness(0.45);
+  opacity: var(--ios-ambient-opacity);
+  filter: var(--ios-ambient-filter);
   pointer-events: none;
   z-index: 0;
 }
@@ -150,15 +154,15 @@
   width: 34px;
   height: 4px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.22);
+  background: var(--hairline-strong);
 }
 
 .ios-collapse-btn {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.85);
+  background: var(--ios-subtle);
+  color: var(--ios-text);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -166,7 +170,7 @@
 }
 
 .ios-collapse-btn:hover {
-  background: rgba(255, 255, 255, 0.16);
+  background: var(--ios-subtle-hover);
   transform: translateY(1px);
 }
 
@@ -184,7 +188,7 @@
 .ios-track-title {
   font-size: 16px;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--ios-text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -193,7 +197,7 @@
 .ios-track-sub {
   margin-top: 2px;
   font-size: 12.5px;
-  color: rgba(255, 255, 255, 0.66);
+  color: var(--ios-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -207,7 +211,7 @@
   font-family: var(--font-mono);
   font-size: 9.5px;
   letter-spacing: 0.1em;
-  color: rgba(255, 255, 255, 0.74);
+  color: var(--ios-muted);
 }
 
 .ios-live-dot {
@@ -234,7 +238,7 @@
   width: 100%;
   height: 6px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
+  background: var(--ios-range-track);
   outline: none;
   cursor: pointer;
 }
@@ -245,8 +249,8 @@
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: #ffffff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  background: var(--ios-thumb-bg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
   cursor: pointer;
 }
 
@@ -255,8 +259,8 @@
   height: 12px;
   border: none;
   border-radius: 50%;
-  background: #ffffff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  background: var(--ios-thumb-bg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
   cursor: pointer;
 }
 
@@ -266,7 +270,7 @@
   justify-content: space-between;
   font-family: var(--font-mono);
   font-size: 10px;
-  color: rgba(255, 255, 255, 0.54);
+  color: var(--ios-muted);
 }
 
 /* Transport Controls */
@@ -282,7 +286,7 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  color: rgba(255, 255, 255, 0.88);
+  color: var(--ios-text);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -290,8 +294,7 @@
 }
 
 .ios-ctrl-btn:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
+  background: var(--ios-subtle-hover);
 }
 
 .ios-ctrl-btn:active {
@@ -306,18 +309,17 @@
   width: 54px;
   height: 54px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.94);
-  color: #0b0c10;
+  background: var(--ios-play-bg);
+  color: var(--ios-play-color);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-  transition: transform 0.16s ease, background-color 0.2s ease;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  transition: transform 0.16s ease, opacity 0.2s ease;
 }
 
 .ios-play-btn:hover {
   transform: scale(1.05);
-  background: #ffffff;
 }
 
 .ios-play-btn:active {
@@ -333,7 +335,7 @@
 }
 
 .ios-vol-icon-btn {
-  color: rgba(255, 255, 255, 0.64);
+  color: var(--ios-muted);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -341,7 +343,7 @@
 }
 
 .ios-vol-icon-btn:hover {
-  color: #ffffff;
+  color: var(--ios-text);
 }
 
 .ios-vol-range {
@@ -352,20 +354,20 @@
 .ios-card-footer {
   margin-top: 14px;
   padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid var(--hairline);
   display: flex;
   align-items: center;
   justify-content: space-between;
   font-family: var(--font-mono);
   font-size: 10.5px;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--ios-muted);
 }
 
 /* Up Next Inline Queue */
 .ios-queue {
   margin-top: 12px;
   padding-top: 10px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid var(--hairline);
   max-height: 204px;
   overflow-y: auto;
   display: flex;
@@ -385,11 +387,11 @@
 }
 
 .ios-queue-item:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--ios-subtle);
 }
 
 .ios-queue-item.is-current {
-  background: rgba(255, 255, 255, 0.14);
+  background: var(--ios-subtle-hover);
 }
 
 .ios-queue-left {
@@ -401,12 +403,12 @@
 
 .ios-queue-name {
   font-size: 13px;
-  color: #ffffff;
+  color: var(--ios-text);
 }
 
 .ios-queue-en {
   font-size: 11px;
-  color: rgba(255, 255, 255, 0.56);
+  color: var(--ios-muted);
   margin-left: 6px;
 }
 
@@ -417,7 +419,7 @@
   flex-shrink: 0;
   font-family: var(--font-mono);
   font-size: 10px;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--ios-muted);
 }
 
 @media (max-width: 640px) {

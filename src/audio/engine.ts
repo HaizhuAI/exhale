@@ -334,6 +334,58 @@ class AudioEngine {
       osc.start(now);
       osc.stop(now + duration + 0.05);
     },
+
+    woodblock: (pitchShift = 1) => {
+      if (!this.ctx || !this.sfxBus) return;
+      const ctx = this.ctx;
+      const now = ctx.currentTime;
+
+      const body = ctx.createOscillator();
+      body.type = 'sine';
+      body.frequency.setValueAtTime(530 * pitchShift, now);
+      body.frequency.exponentialRampToValueAtTime(345 * pitchShift, now + 0.095);
+
+      const bodyGain = ctx.createGain();
+      bodyGain.gain.setValueAtTime(0.001, now);
+      bodyGain.gain.linearRampToValueAtTime(0.36, now + 0.006);
+      bodyGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.14);
+
+      body.connect(bodyGain);
+      bodyGain.connect(this.sfxBus);
+      body.start(now);
+      body.stop(now + 0.16);
+
+      const overtone = ctx.createOscillator();
+      overtone.type = 'triangle';
+      overtone.frequency.setValueAtTime(860 * pitchShift, now);
+      overtone.frequency.exponentialRampToValueAtTime(640 * pitchShift, now + 0.06);
+
+      const overGain = ctx.createGain();
+      overGain.gain.setValueAtTime(0.14, now);
+      overGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.075);
+
+      overtone.connect(overGain);
+      overGain.connect(this.sfxBus);
+      overtone.start(now);
+      overtone.stop(now + 0.085);
+
+      const tap = ctx.createBufferSource();
+      tap.buffer = this.getNoiseBuffer(ctx);
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.value = 1620 * pitchShift;
+      bp.Q.value = 4.2;
+
+      const tGain = ctx.createGain();
+      tGain.gain.setValueAtTime(0.18, now);
+      tGain.gain.exponentialRampToValueAtTime(0.001, now + 0.028);
+
+      tap.connect(bp);
+      bp.connect(tGain);
+      tGain.connect(this.sfxBus);
+      tap.start(now);
+      tap.stop(now + 0.035);
+    },
   };
 }
 

@@ -210,11 +210,6 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     return tracks.find((t) => t.id === currentId) || tracks[0];
   }, [tracks, currentId]);
 
-  // Sync subtle accent hue from current active soundscape track
-  useEffect(() => {
-    document.documentElement.style.setProperty('--accent-h', String(currentTrack.hue));
-  }, [currentTrack.hue]);
-
   useEffect(() => {
     try {
       localStorage.setItem(LAST_TRACK_KEY, currentTrack.id);
@@ -648,6 +643,9 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   // Global keyboard shortcuts
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if (document.body.dataset.gameModal === 'true') {
+        return;
+      }
       const target = e.target as HTMLElement | null;
       const tag = target?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target?.isContentEditable) {

@@ -25,12 +25,12 @@
 }
 
 .playlist-row:hover {
-  background: rgba(255, 255, 255, 0.035);
+  background: var(--surface);
 }
 
 .playlist-row.is-current {
-  background: hsla(var(--accent-h), 55%, 60%, 0.09);
-  border-bottom-color: hsla(var(--accent-h), 55%, 66%, 0.35);
+  background: var(--accent-soft);
+  border-bottom-color: var(--btn-primary-border);
 }
 
 .playlist-idx {
@@ -85,7 +85,10 @@
 .sound-showcase-card {
   border-radius: var(--radius-lg);
   border: 1px solid var(--hairline);
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.045), rgba(14, 15, 20, 0.85));
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--card-shadow);
   padding: 26px;
 }
 

@@ -195,7 +195,7 @@ export function FloatingPlayer() {
                       onChange={(e) => seekTo(Number(e.target.value))}
                       aria-label="播放进度"
                       style={{
-                        background: `linear-gradient(to right, rgba(255,255,255,0.88) ${progressPct}%, rgba(255,255,255,0.16) ${progressPct}%)`,
+                        background: `linear-gradient(to right, var(--ios-range-fill) ${progressPct}%, var(--ios-range-track) ${progressPct}%)`,
                       }}
                     />
                     <div className="ios-time-row">
@@ -297,14 +297,14 @@ export function FloatingPlayer() {
                   onChange={(e) => setVolume(Number(e.target.value))}
                   aria-label="音量"
                   style={{
-                    background: `linear-gradient(to right, rgba(255,255,255,0.88) ${volPct}%, rgba(255,255,255,0.16) ${volPct}%)`,
+                    background: `linear-gradient(to right, var(--ios-range-fill) ${volPct}%, var(--ios-range-track) ${volPct}%)`,
                   }}
                 />
 
                 <Volume2
                   size={15}
                   strokeWidth={1.6}
-                  color="rgba(255,255,255,0.55)"
+                  style={{ color: 'var(--ios-muted)' }}
                   aria-hidden="true"
                 />
               </div>

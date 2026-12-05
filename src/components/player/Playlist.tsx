@@ -27,7 +27,7 @@ export function Playlist() {
               声景 <em>/ Curated Soundscape</em>
             </h2>
             <p className="section-sub">
-              由管理员策展的今夜夜间声景与纯音乐列表。点击任意曲目即可切换，右下角悬浮球可随时呼出 iOS 风格音乐控制器。
+              由管理员策展的沉浸氛围声景与纯音乐列表。点击任意曲目即可切换，右下角悬浮球可随时呼出 iOS 风格音乐控制器。
             </p>
           </div>
           <span className="mono-label">CURATED PLAYLIST // {tracks.length} TRACKS</span>
@@ -133,7 +133,7 @@ export function Playlist() {
             </div>
 
             {statusError && (
-              <p style={{ marginTop: 14, fontSize: 12.5, color: '#ff9696' }}>{statusError}</p>
+              <p style={{ marginTop: 14, fontSize: 12.5, color: 'var(--error-color)' }}>{statusError}</p>
             )}
 
             <p className="mono-label" style={{ margin: '20px 0 0', lineHeight: 1.7 }}>

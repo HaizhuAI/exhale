@@ -63,8 +63,8 @@
 }
 
 .nav-link:hover {
-  color: var(--text);
-  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-strong);
+  background: var(--surface);
 }
 
 .nav-link.is-active {
@@ -80,7 +80,7 @@
 .nav-right {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
 }
 
 .nav-clock {
@@ -97,7 +97,7 @@
   padding: 5px 12px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--hairline);
-  background: rgba(255, 255, 255, 0.035);
+  background: var(--surface);
   font-size: 12px;
   color: var(--text);
   white-space: nowrap;
@@ -107,7 +107,7 @@
 
 .nav-sound-pill:hover {
   border-color: var(--hairline-strong);
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--surface-hover);
 }
 
 .nav-sound-bars {
@@ -180,5 +180,11 @@
     padding: 4px 8px;
     gap: 5px;
     font-size: 11px;
+  }
+
+  .nav-sound-pill span:last-child {
+    max-width: 72px;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }

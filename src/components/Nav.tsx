@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { usePlayer } from '../audio/PlayerContext';
+import { SceneSwitcher } from './SceneSwitcher';
 import './Nav.css';
 
 const SECTIONS = [
@@ -65,6 +66,7 @@ export function Nav() {
 
         <div className="nav-right">
           <span className="nav-clock">{clock}</span>
+          <SceneSwitcher />
           <button
             type="button"
             className="nav-sound-pill"

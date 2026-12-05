@@ -25,6 +25,7 @@
   line-height: 1.12;
   letter-spacing: -0.015em;
   max-width: 16ch;
+  color: var(--text-strong);
 }
 
 .hero-headline-en {
@@ -70,18 +71,22 @@
   resize: none;
   border: 1px solid var(--hairline);
   border-radius: var(--radius-md);
-  background: rgba(0, 0, 0, 0.28);
+  background: var(--input-bg);
   padding: 14px 16px;
   font-family: var(--font-serif);
   font-size: 17px;
   line-height: 1.7;
-  color: var(--text);
+  color: var(--text-strong);
   outline: none;
   transition: border-color 0.2s ease, opacity 0.5s ease;
 }
 
+.hero-vent-textarea::placeholder {
+  color: var(--muted);
+}
+
 .hero-vent-textarea:focus {
-  border-color: hsla(var(--accent-h), 55%, 70%, 0.6);
+  border-color: var(--btn-primary-border);
 }
 
 .hero-vent-textarea.is-burning {
@@ -108,11 +113,11 @@
   margin-top: 14px;
   padding: 10px 14px;
   border-left: 2px solid var(--accent);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--surface-subtle);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   font-family: var(--font-serif);
   font-size: 15px;
-  color: var(--text);
+  color: var(--text-strong);
 }
 
 /* Whisper quote strip */
@@ -121,7 +126,8 @@
   padding: 14px 18px;
   border-radius: var(--radius-md);
   border: 1px solid var(--hairline);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--surface-subtle);
+  backdrop-filter: blur(12px);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -132,7 +138,7 @@
 .hero-whisper-text {
   font-family: var(--font-serif);
   font-size: 15.5px;
-  color: rgba(236, 236, 239, 0.88);
+  color: var(--text);
   max-width: 68ch;
 }
 

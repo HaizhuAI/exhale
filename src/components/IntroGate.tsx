@@ -121,16 +121,26 @@ export function IntroGate({ onEnter }: IntroGateProps) {
             <circle className="wire-stroke d5" cx="816" cy="508" r="10" />
 
             {/* Dimension annotations & crosshairs */}
-            <g className="wire-annot" fill="#9ca3af" fontFamily="JetBrains Mono, monospace" fontSize="10">
-              <line x1="40" y1="18" x2="860" y2="18" stroke="rgba(255,255,255,0.22)" strokeWidth="0.8" />
-              <line x1="40" y1="12" x2="40" y2="24" stroke="rgba(255,255,255,0.35)" strokeWidth="0.8" />
-              <line x1="860" y1="12" x2="860" y2="24" stroke="rgba(255,255,255,0.35)" strokeWidth="0.8" />
+            <g
+              className="wire-annot"
+              style={{ fill: 'var(--muted)' }}
+              fontFamily="JetBrains Mono, monospace"
+              fontSize="10"
+            >
+              <line x1="40" y1="18" x2="860" y2="18" style={{ stroke: 'var(--hairline-strong)' }} strokeWidth="0.8" />
+              <line x1="40" y1="12" x2="40" y2="24" style={{ stroke: 'var(--hairline-strong)' }} strokeWidth="0.8" />
+              <line x1="860" y1="12" x2="860" y2="24" style={{ stroke: 'var(--hairline-strong)' }} strokeWidth="0.8" />
               <text x="435" y="14" textAnchor="middle">1440</text>
 
               <text x="580" y="168">NOTE_06</text>
               <text x="100" y="256">↔ 320</text>
             </g>
-            <g className="wire-annot d2" fill="#9ca3af" fontFamily="JetBrains Mono, monospace" fontSize="10">
+            <g
+              className="wire-annot d2"
+              style={{ fill: 'var(--muted)' }}
+              fontFamily="JetBrains Mono, monospace"
+              fontSize="10"
+            >
               <text x="720" y="114">y: 0.618</text>
               <text x="668" y="512">AUDIO_ORB // 56×56</text>
             </g>

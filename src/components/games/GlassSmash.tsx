@@ -43,18 +43,20 @@ export function GlassSmash() {
 
     ctx.clearRect(0, 0, w, h);
 
+    const isLight = document.documentElement.dataset.theme === 'light';
+
     // Subtle glass sheen
     const sheen = ctx.createLinearGradient(0, 0, w, h);
-    sheen.addColorStop(0, 'rgba(255, 255, 255, 0.09)');
-    sheen.addColorStop(0.45, 'rgba(255, 255, 255, 0.02)');
-    sheen.addColorStop(1, 'rgba(255, 255, 255, 0.06)');
+    sheen.addColorStop(0, isLight ? 'rgba(255, 255, 255, 0.65)' : 'rgba(255, 255, 255, 0.09)');
+    sheen.addColorStop(0.45, isLight ? 'rgba(255, 255, 255, 0.2)' : 'rgba(255, 255, 255, 0.02)');
+    sheen.addColorStop(1, isLight ? 'rgba(220, 236, 240, 0.4)' : 'rgba(255, 255, 255, 0.06)');
     ctx.fillStyle = sheen;
     ctx.fillRect(0, 0, w, h);
 
     if (label.trim()) {
       ctx.save();
       ctx.font = '600 28px "Noto Serif SC", serif';
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+      ctx.fillStyle = isLight ? 'rgba(20, 36, 46, 0.78)' : 'rgba(255, 255, 255, 0.72)';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(label.trim(), w / 2, h / 2);
@@ -64,10 +66,10 @@ export function GlassSmash() {
     // Draw accumulated crack polylines
     for (const cp of cracksRef.current) {
       ctx.save();
-      ctx.strokeStyle = 'rgba(240, 248, 255, 0.84)';
-      ctx.shadowColor = 'rgba(180, 235, 255, 0.7)';
+      ctx.strokeStyle = isLight ? 'rgba(24, 44, 58, 0.8)' : 'rgba(240, 248, 255, 0.84)';
+      ctx.shadowColor = isLight ? 'rgba(255, 255, 255, 0.9)' : 'rgba(180, 235, 255, 0.7)';
       ctx.shadowBlur = 4;
-      ctx.lineWidth = 1.25;
+      ctx.lineWidth = isLight ? 1.45 : 1.25;
       for (const branch of cp.branches) {
         ctx.beginPath();
         branch.forEach((pt, i) => {
@@ -161,8 +163,13 @@ export function GlassSmash() {
           else ctx.lineTo(p.x, p.y);
         });
         ctx.closePath();
-        ctx.fillStyle = `rgba(220, 238, 255, ${(0.18 * s.alpha).toFixed(3)})`;
-        ctx.strokeStyle = `rgba(255, 255, 255, ${(0.55 * s.alpha).toFixed(3)})`;
+        const isLight = document.documentElement.dataset.theme === 'light';
+        ctx.fillStyle = isLight
+          ? `rgba(255, 255, 255, ${(0.55 * s.alpha).toFixed(3)})`
+          : `rgba(220, 238, 255, ${(0.18 * s.alpha).toFixed(3)})`;
+        ctx.strokeStyle = isLight
+          ? `rgba(24, 44, 58, ${(0.5 * s.alpha).toFixed(3)})`
+          : `rgba(255, 255, 255, ${(0.55 * s.alpha).toFixed(3)})`;
         ctx.lineWidth = 1;
         ctx.fill();
         ctx.stroke();

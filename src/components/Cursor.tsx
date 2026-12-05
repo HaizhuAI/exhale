@@ -94,7 +94,7 @@ export function Cursor() {
           width: 30,
           height: 30,
           borderRadius: '50%',
-          border: '1px solid hsla(var(--accent-h), 80%, 68%, 0.48)',
+          border: '1px solid var(--accent-dim)',
           pointerEvents: 'none',
           zIndex: 989,
           opacity: 0,

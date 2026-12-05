@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>流沙禅园 · Falling Sand</title>
+    <style>
+      :root {
+        --hue: 174;
+        --bg: #f3f7f6;
+        --panel: rgba(255, 255, 255, 0.86);
+        --stage: #eaf1ef;
+        --border: rgba(18, 34, 42, 0.14);
+        --text: #16222a;
+        --muted: #556670;
+        --accent: hsl(var(--hue), 46%, 32%);
+        --active-bg: hsl(var(--hue), 44%, 28%);
+        --active-text: #ffffff;
+      }
+
+      html[data-theme="dark"] {
+        --bg: #0c0e14;
+        --panel: rgba(20, 22, 30, 0.86);
+        --stage: #090b10;
+        --border: rgba(255, 255, 255, 0.12);
+        --text: #ececef;
+        --muted: #989aa6;
+        --accent: hsl(var(--hue), 64%, 72%);
+        --active-bg: hsla(var(--hue), 70%, 62%, 0.24);
+        --active-text: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+        overflow: hidden;
+        user-select: none;
+      }
+
+      .app {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 12px;
+      }
+
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 8px 10px;
+        border-radius: 12px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+      }
+
+      .group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .pill {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--text);
+        border-radius: 999px;
+        padding: 5px 11px;
+        font-size: 12px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+      }
+
+      .pill:hover {
+        border-color: var(--accent);
+      }
+
+      .pill.is-active {
+        background: var(--active-bg);
+        border-color: var(--active-bg);
+        color: var(--active-text);
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        display: inline-block;
+      }
+
+      .stat {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 11px;
+        color: var(--muted);
+        padding: 0 4px;
+      }
+
+      .canvas-wrap {
+        position: relative;
+        flex: 1;
+        min-height: 0;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: var(--stage);
+        overflow: hidden;
+      }
+
+      canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+        image-rendering: pixelated;
+        touch-action: none;
+        cursor: crosshair;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <div class="toolbar">
+        <div class="group" id="elements">
+          <button type="button" class="pill is-active" data-el="1">
+            <span class="dot" style="background:#d9b47a"></span>细沙
+          </button>
+          <button type="button" class="pill" data-el="2">
+            <span class="dot" style="background:#56a5cf"></span>水流
+          </button>
+          <button type="button" class="pill" data-el="3">
+            <span class="dot" style="background:#59a374"></span>植物
+          </button>
+          <button type="button" class="pill" data-el="4">
+            <span class="dot" style="background:#e67442"></span>火星
+          </button>
+          <button type="button" class="pill" data-el="5">
+            <span class="dot" style="background:#7a838c"></span>石壁
+          </button>
+          <button type="button" class="pill" data-el="0">橡皮</button>
+        </div>
+
+        <div class="group">
+          <button type="button" class="pill size-btn" data-size="2">S</button>
+          <button type="button" class="pill size-btn is-active" data-size="4">M</button>
+          <button type="button" class="pill size-btn" data-size="7">L</button>
+          <button type="button" class="pill" id="pourBtn">撒一阵沙</button>
+          <button type="button" class="pill" id="clearBtn">清空</button>
+          <span class="stat" id="countLabel">0 粒</span>
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="sandCanvas" aria-label="流沙禅园画布"></canvas>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        function applyTheme(theme, hue) {
+          document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'light';
+          if (hue !== undefined && !Number.isNaN(Number(hue))) {
+            document.documentElement.style.setProperty('--hue', String(hue));
+          }
+        }
+
+        const params = new URLSearchParams(window.location.search);
+        applyTheme(params.get('theme'), params.get('hue'));
+
+        window.addEventListener('message', function (e) {
+          if (e.data && e.data.type === 'exhale-theme') {
+            applyTheme(e.data.theme, e.data.hue);
+          }
+        });
+
+        window.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            window.parent.postMessage({ type: 'exhale-close-modal' }, '*');
+          }
+        });
+
+        const W = 180;
+        const H = 104;
+        const EMPTY = 0, SAND = 1, WATER = 2, PLANT = 3, FIRE = 4, STONE = 5, SMOKE = 6;
+
+        const grid = new Uint8Array(W * H);
+        const shade = new Uint8Array(W * H);
+
+        const canvas = document.getElementById('sandCanvas');
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d', { alpha: true });
+        const img = ctx.createImageData(W, H);
+        const countLabel = document.getElementById('countLabel');
+
+        let currentEl = SAND;
+        let brushRadius = 4;
+        let tickCount = 0;
+
+        document.querySelectorAll('#elements .pill').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.querySelectorAll('#elements .pill').forEach(function (b) { b.classList.remove('is-active'); });
+            btn.classList.add('is-active');
+            currentEl = Number(btn.dataset.el);
+          });
+        });
+
+        document.querySelectorAll('.size-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.querySelectorAll('.size-btn').forEach(function (b) { b.classList.remove('is-active'); });
+            btn.classList.add('is-active');
+            brushRadius = Number(btn.dataset.size);
+          });
+        });
+
+        function idx(x, y) { return y * W + x; }
+        function inBounds(x, y) { return x >= 0 && x < W && y >= 0 && y < H; }
+
+        function setCell(x, y, type) {
+          if (!inBounds(x, y)) return;
+          const i = idx(x, y);
+          grid[i] = type;
+          shade[i] = Math.floor(Math.random() * 255);
+        }
+
+        function seedZenDunes() {
+          grid.fill(EMPTY);
+          for (let x = 0; x < W; x++) {
+            const mound = Math.floor(14 + 9 * Math.sin(x * 0.055) + 4 * Math.cos(x * 0.13));
+            for (let y = H - mound; y < H; y++) {
+              setCell(x, y, SAND);
+            }
+          }
+          for (let x = 42; x < 72; x++) {
+            setCell(x, H - 30, STONE);
+            setCell(x, H - 31, STONE);
+          }
+          for (let x = 118; x < 146; x++) {
+            setCell(x, H - 24, WATER);
+          }
+        }
+        seedZenDunes();
+
+        document.getElementById('clearBtn').addEventListener('click', function () {
+          grid.fill(EMPTY);
+        });
+
+        document.getElementById('pourBtn').addEventListener('click', function () {
+          const cx = 30 + Math.floor(Math.random() * (W - 60));
+          for (let dy = -6; dy <= 6; dy++) {
+            for (let dx = -16; dx <= 16; dx++) {
+              if (dx * dx * 0.25 + dy * dy <= 36 && Math.random() < 0.72) {
+                setCell(cx + dx, 14 + dy, SAND);
+              }
+            }
+          }
+        });
+
+        function paintCircle(gx, gy, el) {
+          const r2 = brushRadius * brushRadius;
+          for (let dy = -brushRadius; dy <= brushRadius; dy++) {
+            for (let dx = -brushRadius; dx <= brushRadius; dx++) {
+              if (dx * dx + dy * dy <= r2) {
+                if (el === EMPTY || el === STONE || Math.random() < 0.65) {
+                  setCell(gx + dx, gy + dy, el);
+                }
+              }
+            }
+          }
+        }
+
+        function paintLine(x0, y0, x1, y1, el) {
+          const steps = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1);
+          for (let s = 0; s <= steps; s++) {
+            const x = Math.round(x0 + ((x1 - x0) * s) / steps);
+            const y = Math.round(y0 + ((y1 - y0) * s) / steps);
+            paintCircle(x, y, el);
+          }
+        }
+
+        function toGridCoords(e) {
+          const rect = canvas.getBoundingClientRect();
+          const gx = Math.floor(((e.clientX - rect.left) / Math.max(1, rect.width)) * W);
+          const gy = Math.floor(((e.clientY - rect.top) / Math.max(1, rect.height)) * H);
+          return [Math.max(0, Math.min(W - 1, gx)), Math.max(0, Math.min(H - 1, gy))];
+        }
+
+        let drawing = false;
+        let lastPos = null;
+
+        canvas.addEventListener('pointerdown', function (e) {
+          drawing = true;
+          canvas.setPointerCapture(e.pointerId);
+          lastPos = toGridCoords(e);
+          paintCircle(lastPos[0], lastPos[1], currentEl);
+        });
+
+        canvas.addEventListener('pointermove', function (e) {
+          if (!drawing || !lastPos) return;
+          const pos = toGridCoords(e);
+          paintLine(lastPos[0], lastPos[1], pos[0], pos[1], currentEl);
+          lastPos = pos;
+        });
+
+        function endDraw() {
+          drawing = false;
+          lastPos = null;
+        }
+        canvas.addEventListener('pointerup', endDraw);
+        canvas.addEventListener('pointercancel', endDraw);
+
+        function swap(a, b) {
+          const t = grid[a]; grid[a] = grid[b]; grid[b] = t;
+          const s = shade[a]; shade[a] = shade[b]; shade[b] = s;
+        }
+
+        function stepSimulation() {
+          tickCount++;
+          const dirSign = tickCount % 2 === 0 ? 1 : -1;
+
+          for (let y = H - 2; y >= 0; y--) {
+            for (let k = 0; k < W; k++) {
+              const x = tickCount % 2 === 0 ? k : W - 1 - k;
+              const i = idx(x, y);
+              const t = grid[i];
+              if (t === EMPTY || t === STONE) continue;
+
+              const below = idx(x, y + 1);
+              if (t === SAND) {
+                if (grid[below] === EMPTY || grid[below] === WATER) {
+                  swap(i, below);
+                } else {
+                  const d1 = x + dirSign;
+                  const d2 = x - dirSign;
+                  if (inBounds(d1, y + 1) && (grid[idx(d1, y + 1)] === EMPTY || grid[idx(d1, y + 1)] === WATER)) {
+                    swap(i, idx(d1, y + 1));
+                  } else if (inBounds(d2, y + 1) && (grid[idx(d2, y + 1)] === EMPTY || grid[idx(d2, y + 1)] === WATER)) {
+                    swap(i, idx(d2, y + 1));
+                  }
+                }
+              } else if (t === WATER) {
+                if (grid[below] === EMPTY) {
+                  swap(i, below);
+                } else {
+                  const s1 = x + dirSign;
+                  const s2 = x - dirSign;
+                  if (inBounds(s1, y + 1) && grid[idx(s1, y + 1)] === EMPTY) {
+                    swap(i, idx(s1, y + 1));
+                  } else if (inBounds(s2, y + 1) && grid[idx(s2, y + 1)] === EMPTY) {
+                    swap(i, idx(s2, y + 1));
+                  } else if (inBounds(s1, y) && grid[idx(s1, y)] === EMPTY) {
+                    swap(i, idx(s1, y));
+                  } else if (inBounds(s2, y) && grid[idx(s2, y)] === EMPTY) {
+                    swap(i, idx(s2, y));
+                  }
+                }
+              } else if (t === PLANT) {
+                if (Math.random() < 0.04) {
+                  const dirs = [[0, -1], [-1, 0], [1, 0], [0, 1]];
+                  for (let d = 0; d < dirs.length; d++) {
+                    const nx = x + dirs[d][0];
+                    const ny = y + dirs[d][1];
+                    if (inBounds(nx, ny) && grid[idx(nx, ny)] === WATER) {
+                      setCell(nx, ny, PLANT);
+                      break;
+                    }
+                  }
+                }
+              } else if (t === FIRE) {
+                if (Math.random() < 0.085) {
+                  setCell(x, y, Math.random() < 0.35 ? SMOKE : EMPTY);
+                  continue;
+                }
+                const nx = x + Math.floor(Math.random() * 3) - 1;
+                const ny = y + Math.floor(Math.random() * 3) - 1;
+                if (inBounds(nx, ny) && grid[idx(nx, ny)] === PLANT) {
+                  setCell(nx, ny, FIRE);
+                } else if (y > 1 && grid[idx(x, y - 1)] === EMPTY && Math.random() < 0.35) {
+                  swap(i, idx(x, y - 1));
+                }
+              }
+            }
+          }
+
+          for (let y = 1; y < H; y++) {
+            for (let x = 0; x < W; x++) {
+              const i = idx(x, y);
+              if (grid[i] === SMOKE) {
+                if (Math.random() < 0.045 || y <= 1) {
+                  grid[i] = EMPTY;
+                } else {
+                  const nx = Math.max(0, Math.min(W - 1, x + (Math.random() < 0.5 ? -1 : 1)));
+                  const target = idx(Math.random() < 0.65 ? x : nx, y - 1);
+                  if (grid[target] === EMPTY) swap(i, target);
+                }
+              }
+            }
+          }
+        }
+
+        function render() {
+          const isDark = document.documentElement.dataset.theme === 'dark';
+          const data = img.data;
+          let activeParticles = 0;
+          const phaseOffset = (tickCount * 0.25) % 40;
+
+          for (let i = 0; i < grid.length; i++) {
+            const t = grid[i];
+            const o = i * 4;
+            if (t === EMPTY) {
+              data[o] = 0; data[o + 1] = 0; data[o + 2] = 0; data[o + 3] = 0;
+              continue;
+            }
+            activeParticles++;
+            const v = (shade[i] - 128) * 0.09;
+            let r = 200, g = 200, b = 200, a = 240;
+
+            if (t === SAND) {
+              const drift = Math.sin((phaseOffset + shade[i] * 0.04) * 0.15) * 14;
+              r = (isDark ? 216 : 204) + v + drift;
+              g = (isDark ? 182 : 168) + v + drift * 0.4;
+              b = (isDark ? 128 : 114) + v;
+            } else if (t === WATER) {
+              r = (isDark ? 88 : 68) + v * 0.5;
+              g = (isDark ? 166 : 154) + v * 0.6;
+              b = (isDark ? 222 : 210) + v;
+              a = 210;
+            } else if (t === PLANT) {
+              r = 78 + v * 0.6;
+              g = (isDark ? 168 : 148) + v;
+              b = 110 + v * 0.6;
+            } else if (t === FIRE) {
+              r = 242;
+              g = 104 + (shade[i] % 95);
+              b = 44;
+              a = 245;
+            } else if (t === STONE) {
+              const base = isDark ? 114 : 102;
+              r = base + v; g = base + 4 + v; b = base + 10 + v;
+            } else if (t === SMOKE) {
+              const base = isDark ? 155 : 130;
+              r = base; g = base + 4; b = base + 10;
+              a = 95;
+            }
+
+            data[o] = Math.max(0, Math.min(255, r));
+            data[o + 1] = Math.max(0, Math.min(255, g));
+            data[o + 2] = Math.max(0, Math.min(255, b));
+            data[o + 3] = a;
+          }
+
+          ctx.putImageData(img, 0, 0);
+          countLabel.textContent = activeParticles + ' 粒';
+        }
+
+        function loop() {
+          stepSimulation();
+          render();
+          requestAnimationFrame(loop);
+        }
+        requestAnimationFrame(loop);
+      })();
+    </script>
+  </body>
+</html>

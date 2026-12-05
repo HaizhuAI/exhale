@@ -5,8 +5,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle at 50% 42%, hsl(var(--accent-h) 52% 9%) 0%, #050508 72%);
-  background-color: #050508;
+  background: var(--intro-bg);
+  background-color: var(--intro-bg-solid);
   overflow: hidden;
   transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
     filter 0.9s cubic-bezier(0.22, 1, 0.36, 1),
@@ -28,7 +28,7 @@
   padding: 7px 14px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--hairline);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--surface);
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.14em;
@@ -37,9 +37,9 @@
 }
 
 .intro-skip:hover {
-  color: var(--text);
+  color: var(--text-strong);
   border-color: var(--hairline-strong);
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--surface-hover);
 }
 
 .intro-meta-corner {
@@ -91,7 +91,7 @@
 .intro-floor {
   position: absolute;
   inset: -120px;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1px);
+  background-image: radial-gradient(var(--intro-floor-dot) 1px, transparent 1px);
   background-size: 26px 26px;
   mask-image: radial-gradient(ellipse 68% 62% at 50% 50%, #000 28%, transparent 88%);
   -webkit-mask-image: radial-gradient(ellipse 68% 62% at 50% 50%, #000 28%, transparent 88%);
@@ -142,7 +142,7 @@
 
 .wire-stroke {
   fill: none;
-  stroke: hsla(var(--accent-h), 82%, 70%, 0.52);
+  stroke: var(--intro-wire-stroke);
   stroke-width: 1.1;
   stroke-dasharray: 1600;
   stroke-dashoffset: 1600;
@@ -225,20 +225,10 @@
 .glass-block {
   position: absolute;
   border-radius: 14px;
-  border: 1px solid hsla(var(--accent-h), 82%, 75%, 0.36);
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.13) 0%,
-    hsla(var(--accent-h), 72%, 60%, 0.08) 55%,
-    rgba(12, 14, 22, 0.55) 100%
-  );
+  border: 1px solid var(--intro-block-border);
+  background: var(--intro-block-bg);
   backdrop-filter: blur(14px);
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.25) inset,
-    0 8px 0 rgba(12, 14, 22, 0.75),
-    0 14px 0 rgba(8, 10, 16, 0.65),
-    0 28px 56px rgba(0, 0, 0, 0.68),
-    0 0 36px hsla(var(--accent-h), 85%, 62%, 0.2);
+  box-shadow: var(--intro-block-shadow);
   padding: 14px 18px;
   display: flex;
   flex-direction: column;
@@ -290,14 +280,14 @@
 .gb-body {
   font-family: var(--font-serif);
   font-size: clamp(16px, 2vw, 24px);
-  color: #f4f4f8;
+  color: var(--intro-title-color);
 }
 
 .gb-note-text {
   font-family: var(--font-serif);
   font-size: 14px;
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.88);
+  color: var(--text);
 }
 
 /* Final Phase 3 Portal Content */
@@ -329,8 +319,8 @@
   font-size: clamp(56px, 10vw, 120px);
   line-height: 0.96;
   letter-spacing: 0.04em;
-  color: #ffffff;
-  text-shadow: 0 0 60px hsla(var(--accent-h), 80%, 60%, 0.22);
+  color: var(--intro-title-color);
+  text-shadow: 0 0 54px var(--accent-soft);
 }
 
 .intro-title-cn {
@@ -383,15 +373,13 @@
   gap: 12px;
   padding: 15px 34px;
   border-radius: var(--radius-pill);
-  border: 1px solid hsla(var(--accent-h), 85%, 70%, 0.65);
-  background: linear-gradient(135deg, hsla(var(--accent-h), 80%, 60%, 0.24), rgba(255, 255, 255, 0.05));
+  border: 1px solid var(--intro-cta-border);
+  background: var(--intro-cta-bg);
   backdrop-filter: blur(14px);
   font-size: 15px;
   letter-spacing: 0.08em;
-  color: #ffffff;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    0 12px 42px hsla(var(--accent-h), 80%, 50%, 0.25);
+  color: var(--intro-cta-color);
+  box-shadow: var(--intro-cta-shadow);
   transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
 }
 
@@ -399,7 +387,7 @@
   transform: translateY(-2px) scale(1.02);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.32),
-    0 16px 50px hsla(var(--accent-h), 85%, 60%, 0.36);
+    0 16px 46px var(--accent-glow);
 }
 
 .intro-mute-link {
