@@ -45,6 +45,7 @@ export function buildFallbackManifest(): PlaylistManifest {
       moodLabel: t.moodLabel,
       hue: t.hue,
       desc: t.desc,
+      cover: `covers/${t.id}.webp`,
       enabled: true,
     })),
   };

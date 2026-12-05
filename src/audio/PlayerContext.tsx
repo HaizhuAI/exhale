@@ -36,6 +36,7 @@ export interface AdminTrackInput {
   moodLabel: string;
   desc: string;
   hue: number;
+  cover?: string;
 }
 
 interface PlayerContextValue {
@@ -540,6 +541,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
         hue: meta.hue,
         desc: meta.desc.trim() || `管理员上传 · ${(file.size / (1024 * 1024)).toFixed(1)} MB`,
         src: `idb:${id}`,
+        cover: meta.cover?.trim() || undefined,
         enabled: true,
       };
       updateAdminManifest({
@@ -563,6 +565,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
         hue: meta.hue,
         desc: meta.desc.trim() || '管理员配置音频直链',
         src: url.trim(),
+        cover: meta.cover?.trim() || undefined,
         enabled: true,
       };
       updateAdminManifest({

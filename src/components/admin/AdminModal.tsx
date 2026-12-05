@@ -64,6 +64,7 @@ export function AdminModal({ open, onClose }: AdminModalProps) {
   const [enInput, setEnInput] = useState('');
   const [moodInput, setMoodInput] = useState('夜色');
   const [descInput, setDescInput] = useState('');
+  const [coverInput, setCoverInput] = useState('');
   const [hueInput, setHueInput] = useState(200);
 
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -111,6 +112,7 @@ export function AdminModal({ open, onClose }: AdminModalProps) {
       moodLabel: moodInput,
       desc: descInput,
       hue: hueInput,
+      cover: coverInput,
     };
     if (sourceMode === 'file') {
       if (!selectedFile) {
@@ -133,6 +135,7 @@ export function AdminModal({ open, onClose }: AdminModalProps) {
     setNameInput('');
     setEnInput('');
     setDescInput('');
+    setCoverInput('');
   };
 
   const moveTrack = (idx: number, delta: -1 | 1) => {
@@ -497,6 +500,15 @@ export function AdminModal({ open, onClose }: AdminModalProps) {
                   placeholder="一句话描述"
                 />
               </div>
+
+              <input
+                type="text"
+                className="admin-input"
+                style={{ marginTop: 10 }}
+                value={coverInput}
+                onChange={(e) => setCoverInput(e.target.value)}
+                placeholder="封面图片 URL（可选，支持 https:// 或 covers/xxx.webp）"
+              />
 
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 12, gap: 12, flexWrap: 'wrap' }}>
                 <label className="mono-label" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>

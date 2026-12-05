@@ -13,6 +13,7 @@ type GameId = 'bubbles' | 'incinerator' | 'smash' | 'scream' | 'breathe';
 
 interface GameMeta {
   id: GameId;
+  numeral: string;
   index: string;
   name: string;
   en: string;
@@ -22,6 +23,7 @@ interface GameMeta {
 const GAMES: GameMeta[] = [
   {
     id: 'bubbles',
+    numeral: '01',
     index: 'G-01',
     name: '无尽泡泡纸',
     en: 'Bubble Wrap',
@@ -29,6 +31,7 @@ const GAMES: GameMeta[] = [
   },
   {
     id: 'incinerator',
+    numeral: '02',
     index: 'G-02',
     name: '情绪焚化炉',
     en: 'Worry Incinerator',
@@ -36,6 +39,7 @@ const GAMES: GameMeta[] = [
   },
   {
     id: 'smash',
+    numeral: '03',
     index: 'G-03',
     name: '砸碎它',
     en: 'Glass Smash',
@@ -43,6 +47,7 @@ const GAMES: GameMeta[] = [
   },
   {
     id: 'scream',
+    numeral: '04',
     index: 'G-04',
     name: '尖叫罐',
     en: 'Scream Jar',
@@ -50,64 +55,13 @@ const GAMES: GameMeta[] = [
   },
   {
     id: 'breathe',
+    numeral: '05',
     index: 'G-05',
     name: '呼吸引导',
     en: '4-7-8 Breathe',
     desc: '跟着缓缓明灭的光环，把心率降下来。',
   },
 ];
-
-function TilePreview({ id }: { id: GameId }) {
-  if (id === 'bubbles') {
-    return (
-      <div className="prev-bubbles" aria-hidden="true">
-        {Array.from({ length: 12 }, (_, i) => (
-          <span key={i} />
-        ))}
-      </div>
-    );
-  }
-  if (id === 'incinerator') {
-    return (
-      <div className="prev-embers" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-        <span />
-      </div>
-    );
-  }
-  if (id === 'smash') {
-    return (
-      <svg width="86" height="58" viewBox="0 0 86 58" fill="none" aria-hidden="true">
-        <rect x="3" y="3" width="80" height="52" rx="6" stroke="rgba(255,255,255,0.16)" strokeWidth="0.9" />
-        <path
-          d="M44 28 L19 10 M44 28 L71 13 M44 28 L66 49 M44 28 L15 44 M29 18 L34 9 M57 38 L49 51"
-          stroke="rgba(236,236,239,0.52)"
-          strokeWidth="0.85"
-          strokeLinecap="round"
-        />
-      </svg>
-    );
-  }
-  if (id === 'scream') {
-    return (
-      <div className="prev-wave-frame" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-        <span />
-        <span />
-      </div>
-    );
-  }
-  return (
-    <div className="prev-breathe-wrap" aria-hidden="true">
-      <div className="prev-breathe-outer" />
-      <div className="prev-breathe-ring" />
-    </div>
-  );
-}
 
 export function GamesHub() {
   const [activeId, setActiveId] = useState<GameId | null>(null);
@@ -153,8 +107,9 @@ export function GamesHub() {
                   <span className="mono-label">{game.en}</span>
                 </div>
 
-                <div className="game-tile-preview">
-                  <TilePreview id={game.id} />
+                <div className="game-tile-editorial" aria-hidden="true">
+                  <span className="game-tile-numeral">{game.numeral}</span>
+                  <span className="game-tile-rule" />
                 </div>
 
                 <div>

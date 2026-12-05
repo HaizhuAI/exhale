@@ -53,7 +53,9 @@ export function Playlist() {
                     )}
                   </span>
 
-                  <div>
+                  <TrackCover track={track} size={44} radius={10} active={active && isPlaying} />
+
+                  <div style={{ minWidth: 0 }}>
                     <div className="playlist-title-main">
                       <span>{track.name}</span>
                       <span className="playlist-title-en">{track.en}</span>
@@ -83,14 +85,14 @@ export function Playlist() {
           </div>
 
           <Annot className="sound-showcase-card" label="NOW_PLAYING // CURATED" always>
-            <div style={{ marginBottom: 18 }}>
-              <TrackCover track={currentTrack} size={96} radius={18} active={isPlaying} />
+            <div style={{ marginBottom: 22 }}>
+              <TrackCover track={currentTrack} size={196} radius={18} active={isPlaying} />
             </div>
 
             <div className="mono-label" style={{ color: 'var(--accent)', marginBottom: 6 }}>
               {isPlaying ? 'NOW PLAYING' : 'STANDBY'} · {currentTrack.moodLabel}
             </div>
-            <h3 style={{ margin: '0 0 6px', fontFamily: 'var(--font-serif)', fontSize: 26, fontWeight: 400 }}>
+            <h3 style={{ margin: '0 0 6px', fontFamily: 'var(--font-serif)', fontSize: 28, fontWeight: 400 }}>
               {currentTrack.name}{' '}
               <span style={{ color: 'var(--muted)', fontStyle: 'italic', fontSize: 20 }}>
                 · {currentTrack.en}
