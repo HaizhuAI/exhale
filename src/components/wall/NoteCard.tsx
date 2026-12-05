@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { Flame, Heart } from 'lucide-react';
 import {
   useEffect,
   useMemo,
@@ -257,7 +258,11 @@ export function NoteCard({ note, hugged, onHug, onBurn, onOpen }: NoteCardProps)
                   data-cursor="hover"
                   aria-label="给一个拥抱"
                 >
-                  <span>{hugged ? '❤️' : '🤍'}</span>
+                  <Heart
+                    size={12.5}
+                    strokeWidth={1.6}
+                    fill={hugged ? 'currentColor' : 'none'}
+                  />
                   <span>抱抱 {note.hugs}</span>
                   {burstKey > 0 && (
                     <span key={burstKey} className="hug-burst" aria-hidden="true">
@@ -265,9 +270,9 @@ export function NoteCard({ note, hugged, onHug, onBurn, onOpen }: NoteCardProps)
                         <span
                           key={i}
                           className="hug-particle"
-                          style={{ '--dx': d.dx, '--dy': d.dy } as CSSProperties}
+                          style={{ '--dx': d.dx, '--dy': d.dy, color: '#e58da0' } as CSSProperties}
                         >
-                          ♡
+                          <Heart size={9} fill="currentColor" strokeWidth={0} />
                         </span>
                       ))}
                     </span>
@@ -282,6 +287,7 @@ export function NoteCard({ note, hugged, onHug, onBurn, onOpen }: NoteCardProps)
                   data-cursor="hover"
                   aria-label="燃烧这张便签"
                 >
+                  <Flame size={12} strokeWidth={1.6} />
                   <span>燃烧</span>
                 </button>
               </div>

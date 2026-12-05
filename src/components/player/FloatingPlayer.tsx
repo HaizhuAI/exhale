@@ -1,6 +1,20 @@
 import { AnimatePresence, motion } from 'framer-motion';
+import {
+  ChevronDown,
+  FastForward,
+  ListMusic,
+  Pause,
+  Play,
+  Repeat,
+  Repeat1,
+  Rewind,
+  Volume1,
+  Volume2,
+  VolumeX,
+} from 'lucide-react';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { usePlayer } from '../../audio/PlayerContext';
+import { TrackCover } from './TrackCover';
 import { Visualizer } from './Visualizer';
 import './FloatingPlayer.css';
 
@@ -45,7 +59,6 @@ export function FloatingPlayer() {
       const root = rootRef.current;
       const target = e.target as HTMLElement | null;
       if (!root) return;
-      // Do not close if clicking nav sound toggle pill
       if (target?.closest('[data-player-trigger="true"]')) return;
       if (!root.contains(target)) {
         setControllerOpen(false);
@@ -95,10 +108,6 @@ export function FloatingPlayer() {
               aria-label="展开音乐控制器"
               data-cursor="hover"
             >
-              <span
-                className={`ios-fab-ring ${isPlaying ? 'is-spinning' : ''}`}
-                aria-hidden="true"
-              />
               {isPlaying ? (
                 <span className="ios-fab-bars" aria-hidden="true">
                   <span />
@@ -106,9 +115,7 @@ export function FloatingPlayer() {
                   <span />
                 </span>
               ) : (
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
-                  <path d="M8 5.5v13l10-6.5-10-6.5z" />
-                </svg>
+                <Play size={16} fill="currentColor" strokeWidth={0} style={{ marginLeft: 2 }} />
               )}
             </button>
           </motion.div>
@@ -136,16 +143,12 @@ export function FloatingPlayer() {
                 aria-label="收起音乐控制器"
                 data-cursor="hover"
               >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M6 9l6 6 6-6" />
-                </svg>
+                <ChevronDown size={15} strokeWidth={1.9} />
               </button>
             </div>
 
             <div className="ios-now-head">
-              <div className="ios-artwork" aria-hidden="true">
-                <div className={`ios-artwork-disc ${isPlaying ? 'is-spinning' : ''}`} />
-              </div>
+              <TrackCover track={currentTrack} size={58} radius={14} active={isPlaying} />
               <div className="ios-track-meta">
                 <div className="ios-track-title">
                   {currentTrack.name} · {currentTrack.en}
@@ -207,17 +210,11 @@ export function FloatingPlayer() {
                 title={loopMode === 'single' ? '单曲循环' : '列表循环'}
                 data-cursor="hover"
               >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M17 2l4 4-4 4" />
-                  <path d="M3 11v-1a4 4 0 0 1 4-4h14" />
-                  <path d="M7 22l-4-4 4-4" />
-                  <path d="M21 13v1a4 4 0 0 1-4 4H3" />
-                  {loopMode === 'single' && (
-                    <text x="10.5" y="14.5" fontSize="7" fill="currentColor" stroke="none">
-                      1
-                    </text>
-                  )}
-                </svg>
+                {loopMode === 'single' ? (
+                  <Repeat1 size={17} strokeWidth={1.7} />
+                ) : (
+                  <Repeat size={17} strokeWidth={1.7} />
+                )}
               </button>
 
               <button
@@ -227,9 +224,7 @@ export function FloatingPlayer() {
                 aria-label="上一首"
                 data-cursor="hover"
               >
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M11 12l8-6v12l-8-6zm-7 0l8-6v12l-8-6z" />
-                </svg>
+                <Rewind size={19} fill="currentColor" strokeWidth={1.3} />
               </button>
 
               <button
@@ -240,14 +235,9 @@ export function FloatingPlayer() {
                 data-cursor="hover"
               >
                 {isPlaying ? (
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                    <rect x="6" y="5" width="4" height="14" rx="1.2" />
-                    <rect x="14" y="5" width="4" height="14" rx="1.2" />
-                  </svg>
+                  <Pause size={20} fill="currentColor" strokeWidth={0} />
                 ) : (
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style={{ marginLeft: 2 }}>
-                    <path d="M7 5.2v13.6L18.5 12 7 5.2z" />
-                  </svg>
+                  <Play size={20} fill="currentColor" strokeWidth={0} style={{ marginLeft: 2 }} />
                 )}
               </button>
 
@@ -258,9 +248,7 @@ export function FloatingPlayer() {
                 aria-label="下一首"
                 data-cursor="hover"
               >
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M13 12L5 6v12l8-6zm7 0l-8-6v12l8-6z" />
-                </svg>
+                <FastForward size={19} fill="currentColor" strokeWidth={1.3} />
               </button>
 
               <button
@@ -270,11 +258,7 @@ export function FloatingPlayer() {
                 aria-label="展开歌单队列"
                 data-cursor="hover"
               >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M4 6h16M4 12h10M4 18h8" />
-                  <circle cx="18" cy="17" r="2.5" />
-                  <path d="M20.5 17V10" />
-                </svg>
+                <ListMusic size={17} strokeWidth={1.7} />
               </button>
             </div>
 
@@ -287,15 +271,9 @@ export function FloatingPlayer() {
                 data-cursor="hover"
               >
                 {muted || volume === 0 ? (
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M11 5L6 9H2v6h4l5 4V5z" />
-                    <path d="M22 9l-6 6M16 9l6 6" />
-                  </svg>
+                  <VolumeX size={15} strokeWidth={1.6} />
                 ) : (
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M11 5L6 9H2v6h4l5 4V5z" />
-                    <path d="M15.5 8.5a5 5 0 0 1 0 7" />
-                  </svg>
+                  <Volume1 size={15} strokeWidth={1.6} />
                 )}
               </button>
 
@@ -313,11 +291,12 @@ export function FloatingPlayer() {
                 }}
               />
 
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.55)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M11 5L6 9H2v6h4l5 4V5z" />
-                <path d="M15.5 8.5a5 5 0 0 1 0 7" />
-                <path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6" />
-              </svg>
+              <Volume2
+                size={15}
+                strokeWidth={1.6}
+                color="rgba(255,255,255,0.55)"
+                aria-hidden="true"
+              />
             </div>
 
             <div className="ios-card-footer">
@@ -349,7 +328,18 @@ export function FloatingPlayer() {
                         <span className="ios-queue-en">{t.en}</span>
                       </span>
                       <span className="ios-queue-tag">
-                        {active && isPlaying ? '▶ LIVE' : t.moodLabel}
+                        {active && isPlaying ? (
+                          <>
+                            <span className="nav-sound-bars is-live" aria-hidden="true">
+                              <span />
+                              <span />
+                              <span />
+                            </span>
+                            <span>LIVE</span>
+                          </>
+                        ) : (
+                          t.moodLabel
+                        )}
                       </span>
                     </button>
                   );

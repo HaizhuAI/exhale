@@ -1,3 +1,4 @@
+import { ArrowRight, Flame, Heart, X } from 'lucide-react';
 import { useEffect } from 'react';
 import { engine } from '../../audio/engine';
 import { formatRelativeTime } from '../../lib/filter';
@@ -60,7 +61,7 @@ export function NoteModal({
             aria-label="关闭弹窗"
             data-cursor="hover"
           >
-            ✕
+            <X size={15} strokeWidth={1.6} />
           </button>
         </div>
 
@@ -87,7 +88,12 @@ export function NoteModal({
               disabled={hugged}
               data-cursor="hover"
             >
-              <span>{hugged ? '❤️' : '🤍'}</span>
+              <Heart
+                size={13.5}
+                strokeWidth={1.6}
+                fill={hugged ? '#e58da0' : 'none'}
+                color={hugged ? '#e58da0' : 'currentColor'}
+              />
               <span>抱抱 {note.hugs}</span>
             </button>
 
@@ -101,7 +107,8 @@ export function NoteModal({
               }}
               data-cursor="hover"
             >
-              燃烧
+              <Flame size={13.5} strokeWidth={1.6} />
+              <span>燃烧</span>
             </button>
           </div>
 
@@ -112,7 +119,8 @@ export function NoteModal({
               onClick={onDrawAnother}
               data-cursor="hover"
             >
-              再抽一张 →
+              <span>再抽一张</span>
+              <ArrowRight size={13.5} strokeWidth={1.6} />
             </button>
           )}
         </div>

@@ -70,98 +70,119 @@
   color: var(--muted);
 }
 
-/* Live mini preview animations inside hub tiles */
+/* Live mini preview animations inside hub tiles (minimalist monochrome/hairline) */
 .prev-bubbles {
   display: grid;
-  grid-template-columns: repeat(5, 14px);
-  gap: 7px;
+  grid-template-columns: repeat(4, 14px);
+  gap: 8px;
 }
 
 .prev-bubbles span {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  border: 1px solid hsla(var(--accent-h), 80%, 70%, 0.35);
-  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.24), transparent);
-  animation: prevPop 2.8s ease-in-out infinite;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: transparent;
+  animation: prevPop 3.2s ease-in-out infinite;
 }
 
 .prev-bubbles span:nth-child(3n) {
-  animation-delay: 0.8s;
+  animation-delay: 0.9s;
 }
 
 .prev-bubbles span:nth-child(4n) {
-  animation-delay: 1.5s;
+  animation-delay: 1.7s;
 }
 
 @keyframes prevPop {
-  0%, 70%, 100% { transform: scale(1); opacity: 0.85; }
-  82% { transform: scale(0.65); opacity: 0.3; }
+  0%, 72%, 100% { transform: scale(1); opacity: 0.72; }
+  84% { transform: scale(0.76); opacity: 0.22; }
 }
 
 .prev-embers {
   position: relative;
-  width: 90px;
-  height: 64px;
-  border-bottom: 1px solid rgba(255, 130, 72, 0.45);
+  width: 88px;
+  height: 54px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .prev-embers span {
   position: absolute;
   bottom: 4px;
-  width: 5px;
-  height: 5px;
+  width: 2.5px;
+  height: 2.5px;
   border-radius: 50%;
-  background: #ff8e4b;
-  box-shadow: 0 0 10px #ff6a2b;
-  animation: emberRise 2.4s ease-out infinite;
+  background: rgba(240, 178, 128, 0.85);
+  animation: emberRise 2.8s ease-out infinite;
 }
 
 .prev-embers span:nth-child(1) { left: 16px; animation-delay: 0s; }
-.prev-embers span:nth-child(2) { left: 38px; animation-delay: 0.6s; }
-.prev-embers span:nth-child(3) { left: 56px; animation-delay: 1.1s; }
-.prev-embers span:nth-child(4) { left: 72px; animation-delay: 1.7s; }
+.prev-embers span:nth-child(2) { left: 38px; animation-delay: 0.7s; }
+.prev-embers span:nth-child(3) { left: 56px; animation-delay: 1.4s; }
+.prev-embers span:nth-child(4) { left: 72px; animation-delay: 2.0s; }
 
 @keyframes emberRise {
-  0% { transform: translateY(0) scale(1); opacity: 0.9; }
-  100% { transform: translateY(-54px) scale(0.2); opacity: 0; }
+  0% { transform: translateY(0) scale(1); opacity: 0.85; }
+  100% { transform: translateY(-44px) scale(0.35); opacity: 0; }
+}
+
+.prev-breathe-wrap {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.prev-breathe-outer {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 0.75px solid rgba(255, 255, 255, 0.14);
 }
 
 .prev-breathe-ring {
-  width: 56px;
-  height: 56px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  border: 1.5px solid var(--accent);
-  box-shadow: 0 0 24px var(--accent-soft);
-  animation: prevBreathe 4.4s ease-in-out infinite;
+  border: 1px solid rgba(236, 236, 239, 0.6);
+  animation: prevBreathe 4.8s ease-in-out infinite;
 }
 
 @keyframes prevBreathe {
-  0%, 100% { transform: scale(0.75); opacity: 0.55; }
-  50% { transform: scale(1.22); opacity: 1; }
+  0%, 100% { transform: scale(0.72); opacity: 0.45; }
+  50% { transform: scale(1.18); opacity: 0.95; }
 }
 
-.prev-jar {
-  width: 40px;
-  height: 56px;
-  border-radius: 8px 8px 12px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  position: relative;
-  overflow: hidden;
+.prev-wave-frame {
+  width: 78px;
+  height: 52px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
 }
 
-.prev-jar-fill {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(to top, var(--accent), hsla(var(--accent-h), 80%, 75%, 0.4));
-  animation: jarFill 3.4s ease-in-out infinite;
+.prev-wave-frame span {
+  width: 2px;
+  height: 18px;
+  border-radius: 999px;
+  background: rgba(236, 236, 239, 0.7);
+  animation: waveBar 1.4s ease-in-out infinite alternate;
 }
 
-@keyframes jarFill {
-  0%, 100% { height: 22%; }
-  50% { height: 78%; }
+.prev-wave-frame span:nth-child(1) { height: 10px; animation-delay: 0s; }
+.prev-wave-frame span:nth-child(2) { height: 22px; animation-delay: 0.2s; }
+.prev-wave-frame span:nth-child(3) { height: 28px; animation-delay: 0.4s; }
+.prev-wave-frame span:nth-child(4) { height: 16px; animation-delay: 0.6s; }
+.prev-wave-frame span:nth-child(5) { height: 12px; animation-delay: 0.8s; }
+
+@keyframes waveBar {
+  0% { transform: scaleY(0.45); opacity: 0.45; }
+  100% { transform: scaleY(1); opacity: 0.9; }
 }
 
 /* Game Fullscreen / Large Glass Modal */

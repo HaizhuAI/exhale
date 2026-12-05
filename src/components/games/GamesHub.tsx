@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
+import { X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Annot } from '../Annot';
 import { Breathe } from './Breathe';
@@ -60,7 +61,7 @@ function TilePreview({ id }: { id: GameId }) {
   if (id === 'bubbles') {
     return (
       <div className="prev-bubbles" aria-hidden="true">
-        {Array.from({ length: 10 }, (_, i) => (
+        {Array.from({ length: 12 }, (_, i) => (
           <span key={i} />
         ))}
       </div>
@@ -78,26 +79,34 @@ function TilePreview({ id }: { id: GameId }) {
   }
   if (id === 'smash') {
     return (
-      <svg width="78" height="64" viewBox="0 0 78 64" fill="none" aria-hidden="true">
-        <rect x="6" y="6" width="66" height="52" rx="6" stroke="rgba(255,255,255,0.22)" />
+      <svg width="86" height="58" viewBox="0 0 86 58" fill="none" aria-hidden="true">
+        <rect x="3" y="3" width="80" height="52" rx="6" stroke="rgba(255,255,255,0.16)" strokeWidth="0.9" />
         <path
-          d="M39 32 L18 14 M39 32 L62 18 M39 32 L54 52 M39 32 L16 46"
-          stroke="var(--accent)"
-          strokeOpacity="0.72"
-          strokeWidth="1.2"
+          d="M44 28 L19 10 M44 28 L71 13 M44 28 L66 49 M44 28 L15 44 M29 18 L34 9 M57 38 L49 51"
+          stroke="rgba(236,236,239,0.52)"
+          strokeWidth="0.85"
+          strokeLinecap="round"
         />
-        <circle cx="39" cy="32" r="2.2" fill="#fff" />
       </svg>
     );
   }
   if (id === 'scream') {
     return (
-      <div className="prev-jar" aria-hidden="true">
-        <div className="prev-jar-fill" />
+      <div className="prev-wave-frame" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+        <span />
+        <span />
       </div>
     );
   }
-  return <div className="prev-breathe-ring" aria-hidden="true" />;
+  return (
+    <div className="prev-breathe-wrap" aria-hidden="true">
+      <div className="prev-breathe-outer" />
+      <div className="prev-breathe-ring" />
+    </div>
+  );
 }
 
 export function GamesHub() {
@@ -193,7 +202,7 @@ export function GamesHub() {
                     aria-label="关闭解压游戏"
                     data-cursor="hover"
                   >
-                    ✕
+                    <X size={15} strokeWidth={1.6} />
                   </button>
                 </div>
 

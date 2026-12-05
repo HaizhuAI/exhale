@@ -1,3 +1,4 @@
+import { RefreshCw, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { generateAnonName } from '../../lib/anon';
 import {
@@ -85,7 +86,7 @@ export function Composer({ open, defaultMood, onClose, onSubmit }: ComposerProps
             aria-label="关闭弹窗"
             data-cursor="hover"
           >
-            ✕
+            <X size={15} strokeWidth={1.6} />
           </button>
         </div>
 
@@ -146,7 +147,8 @@ export function Composer({ open, defaultMood, onClose, onSubmit }: ComposerProps
               onClick={() => setAuthor(generateAnonName())}
               data-cursor="hover"
             >
-              🎲 换一个
+              <RefreshCw size={12} strokeWidth={1.6} />
+              <span>换一个</span>
             </button>
           </div>
         </div>

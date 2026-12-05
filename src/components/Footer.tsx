@@ -1,3 +1,5 @@
+import { Lock } from 'lucide-react';
+
 interface FooterProps {
   onOpenAdmin: () => void;
 }
@@ -45,11 +47,13 @@ export function Footer({ onOpenAdmin }: FooterProps) {
             <button
               type="button"
               className="footer-admin-btn"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}
               onClick={onOpenAdmin}
               aria-label="打开管理员歌单控制台"
               data-cursor="hover"
             >
-              管理员入口
+              <Lock size={11} strokeWidth={1.5} />
+              <span>管理员入口</span>
             </button>
           </div>
         </div>

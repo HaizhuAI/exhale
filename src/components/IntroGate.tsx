@@ -1,3 +1,4 @@
+import { Headphones, Play } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import './IntroGate.css';
 
@@ -189,7 +190,10 @@ export function IntroGate({ onEnter }: IntroGateProps) {
               <span className="gb-note-text">“把未说出口的疲惫与微光，安静地停靠在这里。”</span>
             </div>
             <div className={`glass-block glass-block-play ${phase >= 2 ? 'is-risen' : ''}`}>
-              <span className="gb-kicker">▶ AMBIENT_AUDIO</span>
+              <span className="gb-kicker" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                <Play size={10} fill="currentColor" strokeWidth={0} />
+                <span>AMBIENT_AUDIO</span>
+              </span>
               <span className="gb-kicker">READY</span>
             </div>
           </div>
@@ -208,7 +212,7 @@ export function IntroGate({ onEnter }: IntroGateProps) {
               onClick={() => void handleEnter(true)}
               data-cursor="hover"
             >
-              <span>🎧</span>
+              <Headphones size={16} strokeWidth={1.6} />
               <span>戴上耳机 · 进入</span>
             </button>
           </div>

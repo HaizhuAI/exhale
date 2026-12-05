@@ -1,5 +1,7 @@
+import { AudioLines } from 'lucide-react';
 import { usePlayer } from '../../audio/PlayerContext';
 import { Annot } from '../Annot';
+import { TrackCover } from './TrackCover';
 import { Visualizer } from './Visualizer';
 import './Player.css';
 
@@ -44,7 +46,11 @@ export function Playlist() {
                   data-cursor="hover"
                 >
                   <span className="playlist-idx">
-                    {active && isPlaying ? '▶' : String(idx + 1).padStart(2, '0')}
+                    {active && isPlaying ? (
+                      <AudioLines size={14} strokeWidth={1.6} color="var(--accent)" />
+                    ) : (
+                      String(idx + 1).padStart(2, '0')
+                    )}
                   </span>
 
                   <div>
@@ -77,8 +83,8 @@ export function Playlist() {
           </div>
 
           <Annot className="sound-showcase-card" label="NOW_PLAYING // CURATED" always>
-            <div className="sound-cover-box" aria-hidden="true">
-              <div className="sound-cover-ring" />
+            <div style={{ marginBottom: 18 }}>
+              <TrackCover track={currentTrack} size={96} radius={18} active={isPlaying} />
             </div>
 
             <div className="mono-label" style={{ color: 'var(--accent)', marginBottom: 6 }}>

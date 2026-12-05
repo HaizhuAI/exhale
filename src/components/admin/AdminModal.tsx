@@ -1,3 +1,16 @@
+import {
+  ArrowDown,
+  ArrowUp,
+  Copy,
+  Download,
+  Pencil,
+  Play,
+  Plus,
+  RotateCcw,
+  Trash2,
+  Upload,
+  X,
+} from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { usePlayer } from '../../audio/PlayerContext';
 import {
@@ -231,7 +244,7 @@ export function AdminModal({ open, onClose }: AdminModalProps) {
             aria-label="关闭管理员面板"
             data-cursor="hover"
           >
-            ✕
+            <X size={15} strokeWidth={1.6} />
           </button>
         </div>
 
@@ -358,24 +371,27 @@ export function AdminModal({ open, onClose }: AdminModalProps) {
                       className="admin-mini-btn"
                       onClick={() => void selectTrack(t.id)}
                       title="试听"
+                      aria-label={`试听 ${t.name}`}
                     >
-                      ▶
+                      <Play size={11} fill="currentColor" strokeWidth={0} />
                     </button>
                     <button
                       type="button"
                       className="admin-mini-btn"
                       onClick={() => moveTrack(idx, -1)}
                       disabled={idx === 0}
+                      aria-label="上移"
                     >
-                      ↑
+                      <ArrowUp size={11} strokeWidth={1.7} />
                     </button>
                     <button
                       type="button"
                       className="admin-mini-btn"
                       onClick={() => moveTrack(idx, 1)}
                       disabled={idx === allManifestTracks.length - 1}
+                      aria-label="下移"
                     >
-                      ↓
+                      <ArrowDown size={11} strokeWidth={1.7} />
                     </button>
                     <button
                       type="button"
@@ -388,16 +404,20 @@ export function AdminModal({ open, onClose }: AdminModalProps) {
                       type="button"
                       className="admin-mini-btn"
                       onClick={() => startEdit(t)}
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}
                     >
-                      编辑
+                      <Pencil size={10.5} strokeWidth={1.6} />
+                      <span>编辑</span>
                     </button>
                     {t.kind === 'audio' && (
                       <button
                         type="button"
                         className="admin-mini-btn is-danger"
                         onClick={() => void removeAdminTrack(t.id)}
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}
                       >
-                        删除
+                        <Trash2 size={10.5} strokeWidth={1.6} />
+                        <span>删除</span>
                       </button>
                     )}
                   </div>
@@ -491,7 +511,8 @@ export function AdminModal({ open, onClose }: AdminModalProps) {
                 </label>
 
                 <button type="submit" className="btn-pill is-primary">
-                  + 添加到歌单草稿
+                  <Plus size={13} strokeWidth={1.6} />
+                  <span>添加到歌单草稿</span>
                 </button>
               </div>
             </form>
@@ -506,17 +527,20 @@ export function AdminModal({ open, onClose }: AdminModalProps) {
                   className="btn-pill"
                   onClick={() => downloadManifestJson(activeManifest)}
                 >
-                  导出 playlist.json
+                  <Download size={13} strokeWidth={1.6} />
+                  <span>导出 playlist.json</span>
                 </button>
                 <button type="button" className="btn-pill" onClick={() => void handleCopyJson()}>
-                  复制 JSON
+                  <Copy size={13} strokeWidth={1.6} />
+                  <span>复制 JSON</span>
                 </button>
                 <button
                   type="button"
                   className={`btn-pill ${showGhSync ? 'is-active' : 'is-primary'}`}
                   onClick={() => setShowGhSync((s) => !s)}
                 >
-                  {showGhSync ? '收起 GitHub 同步' : '直接发布到 GitHub Pages'}
+                  <Upload size={13} strokeWidth={1.6} />
+                  <span>{showGhSync ? '收起 GitHub 同步' : '直接发布到 GitHub Pages'}</span>
                 </button>
                 {hasAdminDraft && (
                   <button
@@ -527,7 +551,8 @@ export function AdminModal({ open, onClose }: AdminModalProps) {
                       setStatusMsg('已丢弃草稿并恢复为线上正式歌单。');
                     }}
                   >
-                    重置草稿
+                    <RotateCcw size={13} strokeWidth={1.6} />
+                    <span>重置草稿</span>
                   </button>
                 )}
               </div>

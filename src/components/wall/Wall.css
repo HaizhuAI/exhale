@@ -171,6 +171,7 @@
   font-size: 10px;
   letter-spacing: 0.08em;
   color: hsl(var(--note-h), 80%, 72%);
+  white-space: nowrap;
 }
 
 .note-mood-dot {
@@ -178,12 +179,14 @@
   height: 6px;
   border-radius: 50%;
   background: hsl(var(--note-h), 80%, 66%);
+  flex-shrink: 0;
 }
 
 .note-btn-group {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  flex-shrink: 0;
 }
 
 .note-action-btn {
@@ -198,6 +201,8 @@
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 

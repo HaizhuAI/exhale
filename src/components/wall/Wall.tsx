@@ -1,4 +1,5 @@
 import { AnimatePresence } from 'framer-motion';
+import { Plus, Shuffle } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { MOODS, type MoodId } from '../../lib/moods';
 import type { NewNote, Note } from '../../lib/notes';
@@ -76,7 +77,8 @@ export function Wall({ notes, huggedIds, onAddNote, onHugNote, onBurnNote }: Wal
               onClick={handleRandomDraw}
               data-cursor="hover"
             >
-              随机抽一张
+              <Shuffle size={13} strokeWidth={1.6} />
+              <span>随机抽一张</span>
             </button>
             <button
               type="button"
@@ -84,7 +86,8 @@ export function Wall({ notes, huggedIds, onAddNote, onHugNote, onBurnNote }: Wal
               onClick={() => setComposerOpen(true)}
               data-cursor="hover"
             >
-              + 写下此刻
+              <Plus size={14} strokeWidth={1.6} />
+              <span>写下此刻</span>
             </button>
           </div>
         </div>

@@ -1,3 +1,4 @@
+import { ArrowDown, AudioLines, Flame } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { engine } from '../audio/engine';
 import { usePlayer } from '../audio/PlayerContext';
@@ -202,7 +203,8 @@ export function Hero({ notes, totalHugs, onQuickPost, onOpenMusic }: HeroProps) 
                   disabled={burning || posting}
                   data-cursor="hover"
                 >
-                  {burning ? '燃烧消散中…' : '当场烧掉'}
+                  <Flame size={13} strokeWidth={1.6} />
+                  <span>{burning ? '燃烧消散中…' : '当场烧掉'}</span>
                 </button>
                 <button
                   type="button"
@@ -231,7 +233,8 @@ export function Hero({ notes, totalHugs, onQuickPost, onOpenMusic }: HeroProps) 
               <span className="hero-whisper-author">— {whisper.author}</span>
             </div>
             <a href="#wall" className="btn-pill" data-cursor="hover">
-              进入树洞墙 ↓
+              <span>进入树洞墙</span>
+              <ArrowDown size={13} strokeWidth={1.6} />
             </a>
           </div>
         )}
@@ -251,7 +254,8 @@ export function Hero({ notes, totalHugs, onQuickPost, onOpenMusic }: HeroProps) 
             data-player-trigger="true"
             data-cursor="hover"
           >
-            正在伴随：{currentTrack.name} · 打开控制器
+            <AudioLines size={12.5} strokeWidth={1.6} />
+            <span>正在伴随：{currentTrack.name} · 打开控制器</span>
           </button>
         </div>
       </div>

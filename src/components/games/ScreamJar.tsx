@@ -1,3 +1,4 @@
+import { Wind } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { engine } from '../../audio/engine';
 
@@ -159,7 +160,7 @@ export function ScreamJar() {
               fontSize: 22,
             }}
           >
-            <span>✨</span>
+            <Wind size={22} strokeWidth={1.4} />
             <span>释放完毕</span>
           </div>
         )}
