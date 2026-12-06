@@ -9,6 +9,8 @@ export type SceneTheme = 'light' | 'dark';
 
 export type ParticleMode = 'motes' | 'breeze' | 'warm' | 'rain' | 'stars';
 
+export type BackdropMode = 'photo' | 'rain-glass';
+
 export interface SceneDef {
   id: SceneId;
   name: string;
@@ -21,6 +23,8 @@ export interface SceneDef {
   particleMode: ParticleMode;
   scrim: string;
   fallbackBg: string;
+  backdropMode?: BackdropMode;
+  rainGlassImage?: string;
 }
 
 export const DEFAULT_SCENE_ID: SceneId = 'mist-lake';
@@ -73,14 +77,16 @@ export const SCENES: SceneDef[] = [
     name: '细雨蓝调',
     en: 'Rainy Dusk',
     theme: 'dark',
-    tag: '微雨',
-    desc: '蓝调黄昏里划过玻璃的细雨',
+    tag: '实景细雨',
+    desc: '蓝调黄昏里划过玻璃的真实毛毛细雨',
     hue: 210,
     image: 'scenes/rain-dusk.webp',
+    backdropMode: 'rain-glass',
+    rainGlassImage: 'scenes/rain-dusk-base.webp',
     particleMode: 'rain',
     fallbackBg: '#0c1320',
     scrim:
-      'linear-gradient(180deg, rgba(11, 17, 28, 0.46) 0%, rgba(10, 16, 26, 0.4) 50%, rgba(8, 12, 20, 0.62) 100%)',
+      'linear-gradient(180deg, rgba(8, 13, 22, 0.34) 0%, rgba(7, 12, 20, 0.32) 50%, rgba(6, 10, 18, 0.56) 100%)',
   },
   {
     id: 'starlight-night',

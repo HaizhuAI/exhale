@@ -1,7 +1,8 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { engine } from '../audio/engine';
 import { useScene } from '../lib/SceneContext';
 import { resolveSceneUrl, type ParticleMode, type SceneTheme } from '../lib/scenes';
+import { RainGlassLayer } from './rain/RainGlassLayer';
 import './Backdrop.css';
 
 interface Particle {
@@ -18,15 +19,20 @@ interface Particle {
 export function Backdrop() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const { scene, scenes } = useScene();
+  const [rainGlassActive, setRainGlassActive] = useState(false);
+
+  const isRainGlassScene = scene.backdropMode === 'rain-glass';
 
   const sceneStateRef = useRef<{
     hue: number;
     theme: SceneTheme;
     mode: ParticleMode;
+    skipRainStreaks: boolean;
   }>({
     hue: scene.hue,
     theme: scene.theme,
     mode: scene.particleMode,
+    skipRainStreaks: isRainGlassScene && rainGlassActive,
   });
 
   useEffect(() => {
@@ -34,8 +40,9 @@ export function Backdrop() {
       hue: scene.hue,
       theme: scene.theme,
       mode: scene.particleMode,
+      skipRainStreaks: isRainGlassScene && rainGlassActive,
     };
-  }, [scene]);
+  }, [isRainGlassScene, rainGlassActive, scene]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -102,7 +109,7 @@ export function Backdrop() {
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
       const t = now * 0.001;
-      const { hue, theme, mode } = sceneStateRef.current;
+      const { hue, theme, mode, skipRainStreaks } = sceneStateRef.current;
 
       let hueDiff = hue - currentHue;
       if (hueDiff > 180) hueDiff -= 360;
@@ -116,18 +123,28 @@ export function Backdrop() {
 
       ctx.clearRect(0, 0, width, height);
 
-      // Subtle atmospheric sun/moon glow reactive to pointer & music
+      if (skipRainStreaks) {
+        rafId = requestAnimationFrame(draw);
+        return;
+      }
+
       const glowX = width * (0.38 + smoothX * 0.24);
       const glowY = height * (0.2 + smoothY * 0.16);
       const glowRadius = Math.max(width, height) * (0.48 + smoothEnergy * 0.12);
       const glowGrad = ctx.createRadialGradient(glowX, glowY, 0, glowX, glowY, glowRadius);
 
       if (theme === 'light') {
-        glowGrad.addColorStop(0, `hsla(${currentHue}, 45%, 99%, ${(0.34 + smoothEnergy * 0.14).toFixed(3)})`);
+        glowGrad.addColorStop(
+          0,
+          `hsla(${currentHue}, 45%, 99%, ${(0.34 + smoothEnergy * 0.14).toFixed(3)})`,
+        );
         glowGrad.addColorStop(0.55, `hsla(${currentHue}, 40%, 92%, 0.12)`);
         glowGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
       } else {
-        glowGrad.addColorStop(0, `hsla(${currentHue}, 62%, 56%, ${(0.12 + smoothEnergy * 0.1).toFixed(3)})`);
+        glowGrad.addColorStop(
+          0,
+          `hsla(${currentHue}, 62%, 56%, ${(0.12 + smoothEnergy * 0.1).toFixed(3)})`,
+        );
         glowGrad.addColorStop(0.5, `hsla(${currentHue}, 52%, 38%, 0.05)`);
         glowGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
       }
@@ -226,6 +243,14 @@ export function Backdrop() {
           loading={s.id === scene.id || s.id === 'mist-lake' ? 'eager' : 'lazy'}
         />
       ))}
+
+      <RainGlassLayer
+        active={isRainGlassScene}
+        imageSrc={resolveSceneUrl(scene.rainGlassImage || scene.image)}
+        fallbackImageSrc={resolveSceneUrl(scene.image)}
+        onActiveChange={setRainGlassActive}
+      />
+
       <div className="backdrop-scrim" style={{ background: scene.scrim }} />
       <canvas ref={canvasRef} className="backdrop-canvas" />
     </div>

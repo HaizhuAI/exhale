@@ -1,0 +1,18 @@
+.rain-glass-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.rain-glass-layer.is-active {
+  opacity: 1;
+}
+
+.rain-glass-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
