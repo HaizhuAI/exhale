@@ -104,7 +104,7 @@ export function FloatingPlayer() {
             </div>
             <button
               type="button"
-              className="ios-fab"
+              className={`ios-fab beam-orb ${isPlaying ? 'is-live' : ''}`}
               onClick={toggleController}
               aria-label="展开音乐控制器"
               data-cursor="hover"
@@ -129,7 +129,7 @@ export function FloatingPlayer() {
         ) : (
           <motion.div
             key="ios-card"
-            className="ios-player-card"
+            className="ios-player-card beam-frame"
             role="dialog"
             aria-label="iOS 悬浮音乐控制器"
             initial={{ opacity: 0, scale: 0.9, y: 18 }}

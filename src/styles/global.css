@@ -85,9 +85,30 @@ a {
 
 .section {
   position: relative;
+  overflow-x: clip;
   scroll-margin-top: 84px;
   padding: clamp(72px, 10vw, 128px) 0;
   border-top: 1px solid var(--hairline);
+}
+
+:root[data-scene="obsidian-halo"] .section::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 140px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--prism-peach),
+    var(--prism-core),
+    var(--prism-cyan),
+    transparent
+  );
+  box-shadow: 0 0 12px rgba(245, 184, 135, 0.55);
+  pointer-events: none;
+  animation: glintSweep 11s ease-in-out infinite;
 }
 
 .section-header {

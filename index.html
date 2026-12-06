@@ -13,8 +13,9 @@
     <script>
       (function () {
         try {
-          var s = localStorage.getItem('exhale.scene.v1');
-          var isDark = s === 'rain-dusk' || s === 'starlight-night';
+          var q = new URLSearchParams(window.location.search).get('scene');
+          var s = q || localStorage.getItem('exhale.scene.v1');
+          var isDark = s === 'rain-dusk' || s === 'starlight-night' || s === 'obsidian-halo';
           document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
           if (s) document.documentElement.dataset.scene = s;
         } catch (e) {

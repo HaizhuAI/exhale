@@ -4,6 +4,7 @@ import { engine } from '../../audio/engine';
 
 const STORAGE_KEY = 'exhale.woodfish.v1';
 const PHRASES = ['功德 +1', '烦恼 -1', '焦虑 -1', '平静 +1'];
+const DIAL_TICKS = Array.from({ length: 36 }, (_, i) => i * 10);
 
 interface FloatMsg {
   id: number;
@@ -56,7 +57,7 @@ export function WoodenFish() {
     setRipples((prev) => [...prev.slice(-4), id]);
     setFloats((prev) => [...prev.slice(-6), { id, text: label, dx }]);
 
-    const pressTimer = window.setTimeout(() => setPressed(false), 120);
+    const pressTimer = window.setTimeout(() => setPressed(false), 110);
     const cleanTimer = window.setTimeout(() => {
       setRipples((prev) => prev.filter((item) => item !== id));
       setFloats((prev) => prev.filter((item) => item.id !== id));
@@ -99,7 +100,7 @@ export function WoodenFish() {
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
           <button
             type="button"
-            className={`btn-pill ${autoMode ? 'is-primary' : ''}`}
+            className={`btn-pill ${autoMode ? 'is-primary beam-pill' : ''}`}
             onClick={() => setAutoMode((a) => !a)}
             data-cursor="hover"
           >
@@ -148,24 +149,40 @@ export function WoodenFish() {
       <div className="woodfish-stage">
         <div className="woodfish-float-layer" aria-hidden="true">
           {floats.map((f) => (
-            <span
-              key={f.id}
-              className="woodfish-float-text"
-              style={{ marginLeft: f.dx }}
-            >
+            <span key={f.id} className="woodfish-float-text" style={{ marginLeft: f.dx }}>
               {f.text}
             </span>
           ))}
         </div>
 
         <div className="woodfish-pad-shell">
+          <svg className="woodfish-ticks" viewBox="0 0 210 210" aria-hidden="true">
+            {DIAL_TICKS.map((deg) => {
+              const rad = ((deg - 90) * Math.PI) / 180;
+              const inner = deg % 30 === 0 ? 90 : 94;
+              const outer = 100;
+              return (
+                <line
+                  key={deg}
+                  x1={105 + inner * Math.cos(rad)}
+                  y1={105 + inner * Math.sin(rad)}
+                  x2={105 + outer * Math.cos(rad)}
+                  y2={105 + outer * Math.sin(rad)}
+                  stroke="currentColor"
+                  strokeWidth={deg % 30 === 0 ? 1.3 : 0.9}
+                  strokeOpacity={deg % 30 === 0 ? 0.36 : 0.16}
+                />
+              );
+            })}
+          </svg>
+
           {ripples.map((r) => (
             <span key={r} className="woodfish-ripple" aria-hidden="true" />
           ))}
 
           <button
             type="button"
-            className={`woodfish-pad ${pressed ? 'is-pressed' : ''}`}
+            className={`woodfish-pad beam-orb is-live ${pressed ? 'is-pressed' : ''}`}
             onClick={strike}
             aria-label="敲击电子木鱼"
             data-cursor="hover"

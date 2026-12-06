@@ -14,11 +14,12 @@
    - 点击「戴上耳机 · 进入」即满足浏览器音频策略并实现音乐自动淡入播放；同时提供「静音进入」与「跳过动画」。
 
 2. **多固定场景沉浸背景与主题切换 (`SceneSwitcher` + `01 / Sanctuary`)**
-   - 默认提供明亮清新的「晨雾森林」高光景深背景，全站基于 CSS 语义变量完成浅色 / 暗色调自适应切换。
-   - 顶栏与序幕支持随时自由切换 **5 套固定实拍胶片质感场景**（自动记忆在 `localStorage` 中）：
+   - 默认提供明亮清新的「晨雾森林」高光景深背景，全站基于 CSS 语义变量完成浅色 / 暗色调自适应切换，亦可通过 URL 参数 `?scene=obsidian-halo` 直达暗黑流光视效。
+   - 顶栏与序幕支持随时自由切换 **6 套固定场景**（自动记忆在 `localStorage` 中）：
      - **浅色清新系**：`晨雾森林 Misty Pine`（默认）、`晴空海岸 Sunlit Sea`、`暖日花窗 Sunlit Window`
      - **夜色微醺系**：`细雨蓝调 Rainy Dusk`（实时物理 WebGL 玻璃细雨折射与汇聚滑落）、`静谧星夜 Night Sky`
-   - 背景叠加对应场景的动态微粒与轻柔音乐能量呼吸光斑；切换至 **「细雨蓝调」** 时启用自研 **WebGL 实景毛毛细雨光学着色器**（`RainSimulation` + `RainRenderer`：细雨雾滴累积、重力滑落聚并、清晰的尾迹擦痕、凸透镜倒像折射及轻柔交互拭雾）。
+     - **暗黑流光系**：`暗黑流光 Obsidian Halo`（曜石黑场、`#f5b887 → #e87aa4 → #9c7cf4 → #74ccf8` 虹彩地平线扫光、同心孔径线与斜向体积光纱）
+   - 全站关键卡片与圆形控制器采用 CSS Houdini `@property --beam-angle` 绕边流光、游标边框追光、分段流光频谱、`Export 100%` 精密刻度呼吸表盘及 `45ms` 按压回弹手感。
    - 提供「此刻呼出」即时发泄区，写下一句话可直接「当场烧掉」（Canvas 火星粒子消散 + 暖心回响）或「放进树洞」。
 
 3. **匿名便利贴树洞墙 (`02 / The Wall`)**
@@ -151,6 +152,7 @@ VITE_ADMIN_PASSCODE=your-custom-passcode
 
 - **UI 线框揭晓与工程精密感**：[willdphan/willphan-skills](https://github.com/willdphan/willphan-skills)
 - **暗调画廊版式与视觉克制美学**：[inspora.design](https://www.inspora.design/)
+- **暗黑流光边界动效与微交互手势体系**：[@guanmo_ai](https://x.com/guanmo_ai)（[guanmo-ai/ui-moments](https://github.com/guanmo-ai/ui-moments) & [guanmo-ai/design-style](https://github.com/guanmo-ai/design-style)）
 
 ---
 

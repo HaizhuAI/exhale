@@ -26,6 +26,26 @@
   letter-spacing: -0.015em;
   max-width: 16ch;
   color: var(--text-strong);
+  animation: heroLineReveal 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes heroLineReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    clip-path: inset(0 0 18% 0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-headline {
+    animation: none;
+  }
 }
 
 .hero-headline-en {

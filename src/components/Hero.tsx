@@ -37,10 +37,22 @@ export function Hero({ notes, totalHugs, onQuickPost, onOpenMusic }: HeroProps) 
   const [burning, setBurning] = useState(false);
   const [ventFeedback, setVentFeedback] = useState<string | null>(null);
   const [posting, setPosting] = useState(false);
+  const [celebrating, setCelebrating] = useState(false);
   const [whisperIdx, setWhisperIdx] = useState(0);
 
   const cardRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const celebrateTimerRef = useRef<number>(0);
+
+  const triggerCelebrate = () => {
+    setCelebrating(true);
+    window.clearTimeout(celebrateTimerRef.current);
+    celebrateTimerRef.current = window.setTimeout(() => setCelebrating(false), 1150);
+  };
+
+  useEffect(() => {
+    return () => window.clearTimeout(celebrateTimerRef.current);
+  }, []);
 
   useEffect(() => {
     if (notes.length <= 1) return;
@@ -58,6 +70,7 @@ export function Hero({ notes, totalHugs, onQuickPost, onOpenMusic }: HeroProps) 
     }
     setVentFeedback(null);
     setBurning(true);
+    triggerCelebrate();
     engine.sfx.whoosh();
     engine.sfx.crackle(1.2);
 
@@ -145,6 +158,7 @@ export function Hero({ notes, totalHugs, onQuickPost, onOpenMusic }: HeroProps) 
       await onQuickPost(cleaned);
       markPostTimestamp();
       setVentText('');
+      triggerCelebrate();
       engine.sfx.heart();
       setVentFeedback('已化作匿名便利贴，悄悄放进了下方树洞墙。');
     } catch {
@@ -177,7 +191,10 @@ export function Hero({ notes, totalHugs, onQuickPost, onOpenMusic }: HeroProps) 
         </h1>
 
         <Annot label="QUICK_RELEASE // 200 CHARS" always>
-          <div ref={cardRef} className="hero-vent-card glass">
+          <div
+            ref={cardRef}
+            className={`hero-vent-card glass beam-frame ${celebrating ? 'is-celebrate' : ''}`}
+          >
             <canvas ref={canvasRef} className="hero-vent-canvas" aria-hidden="true" />
             <div className="hero-vent-head">
               <span className="mono-label" style={{ color: 'var(--accent)' }}>
@@ -214,7 +231,7 @@ export function Hero({ notes, totalHugs, onQuickPost, onOpenMusic }: HeroProps) 
                 </button>
                 <button
                   type="button"
-                  className="btn-pill is-primary"
+                  className="btn-pill is-primary beam-pill"
                   onClick={() => void handleQuickPost()}
                   disabled={burning || posting}
                   data-cursor="hover"

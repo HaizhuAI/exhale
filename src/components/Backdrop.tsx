@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { engine } from '../audio/engine';
 import { useScene } from '../lib/SceneContext';
 import { resolveSceneUrl, type ParticleMode, type SceneTheme } from '../lib/scenes';
+import { ObsidianHaloLayer } from './halo/ObsidianHaloLayer';
 import { RainGlassLayer } from './rain/RainGlassLayer';
 import './Backdrop.css';
 
@@ -20,8 +21,10 @@ export function Backdrop() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const { scene, scenes } = useScene();
   const [rainGlassActive, setRainGlassActive] = useState(false);
+  const [haloActive, setHaloActive] = useState(false);
 
   const isRainGlassScene = scene.backdropMode === 'rain-glass';
+  const isObsidianHaloScene = scene.backdropMode === 'obsidian-halo';
 
   const sceneStateRef = useRef<{
     hue: number;
@@ -32,7 +35,7 @@ export function Backdrop() {
     hue: scene.hue,
     theme: scene.theme,
     mode: scene.particleMode,
-    skipRainStreaks: isRainGlassScene && rainGlassActive,
+    skipRainStreaks: (isRainGlassScene && rainGlassActive) || (isObsidianHaloScene && haloActive),
   });
 
   useEffect(() => {
@@ -40,9 +43,9 @@ export function Backdrop() {
       hue: scene.hue,
       theme: scene.theme,
       mode: scene.particleMode,
-      skipRainStreaks: isRainGlassScene && rainGlassActive,
+      skipRainStreaks: (isRainGlassScene && rainGlassActive) || (isObsidianHaloScene && haloActive),
     };
-  }, [isRainGlassScene, rainGlassActive, scene]);
+  }, [haloActive, isObsidianHaloScene, isRainGlassScene, rainGlassActive, scene]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -250,6 +253,8 @@ export function Backdrop() {
         fallbackImageSrc={resolveSceneUrl(scene.image)}
         onActiveChange={setRainGlassActive}
       />
+
+      <ObsidianHaloLayer active={isObsidianHaloScene} onActiveChange={setHaloActive} />
 
       <div className="backdrop-scrim" style={{ background: scene.scrim }} />
       <canvas ref={canvasRef} className="backdrop-canvas" />

@@ -232,6 +232,11 @@ export function GamesHub() {
                 layoutId={`game-tile-${game.id}`}
                 className="game-tile"
                 onClick={() => setActiveId(game.id)}
+                onPointerMove={(e) => {
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+                  e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
+                }}
                 data-cursor="hover"
               >
                 <div className="game-tile-head">
@@ -275,7 +280,7 @@ export function GamesHub() {
             <motion.div
               layoutId={`game-tile-${activeGame.id}`}
               transition={{ type: 'spring', stiffness: 360, damping: 32 }}
-              className={`game-modal-panel glass ${activeGame.embeddedFile ? 'is-embedded' : ''} ${
+              className={`game-modal-panel glass beam-frame ${activeGame.embeddedFile ? 'is-embedded' : ''} ${
                 activeGame.embeddedFile && iframeExpanded ? 'is-expanded' : ''
               }`}
             >

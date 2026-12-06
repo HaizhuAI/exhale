@@ -5,6 +5,10 @@ const SCENE_STORAGE_KEY = 'exhale.scene.v1';
 
 function readSavedSceneId(): SceneId {
   try {
+    const param = new URLSearchParams(window.location.search).get('scene');
+    if (param && param in SCENE_MAP) {
+      return param as SceneId;
+    }
     const raw = localStorage.getItem(SCENE_STORAGE_KEY);
     if (raw && raw in SCENE_MAP) {
       return raw as SceneId;

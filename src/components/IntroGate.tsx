@@ -218,7 +218,7 @@ export function IntroGate({ onEnter }: IntroGateProps) {
             <span className="intro-cta-ring" aria-hidden="true" />
             <button
               type="button"
-              className="intro-cta"
+              className="intro-cta beam-pill"
               onClick={() => void handleEnter(true)}
               data-cursor="hover"
             >

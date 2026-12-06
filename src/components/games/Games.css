@@ -30,14 +30,50 @@
   overflow: hidden;
   transition:
     border-color 0.25s ease,
-    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.28s var(--return-ease),
     box-shadow 0.3s ease;
+}
+
+.game-tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    240px circle at var(--mx, -200px) var(--my, -200px),
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(232, 122, 164, 0.72) 26%,
+    rgba(116, 204, 248, 0.65) 54%,
+    transparent 74%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  transition: opacity 0.24s ease;
+}
+
+.game-tile:hover::before {
+  opacity: 0.9;
 }
 
 .game-tile:hover {
   border-color: var(--btn-primary-border);
   transform: translateY(-4px);
   box-shadow: var(--card-shadow-hover);
+}
+
+.game-tile:active {
+  transform: translateY(-2px) scale(0.985);
+  transition-duration: var(--press-duration);
+  transition-timing-function: var(--press-ease);
 }
 
 .game-tile-head {
@@ -337,38 +373,47 @@
   transition: width 0.08s linear;
 }
 
-/* Breathe */
+/* Breathe (Export 100% precision radial dial) */
 .breathe-stage {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 28px 16px 14px;
-  gap: 24px;
+  padding: 22px 16px 12px;
+  gap: 18px;
 }
 
-.breathe-orb-outer {
+.breathe-dial-shell {
   position: relative;
-  width: 220px;
-  height: 220px;
+  width: 260px;
+  height: 260px;
   display: flex;
   align-items: center;
   justify-content: center;
+  color: var(--muted);
 }
 
-.breathe-orb-circle {
+.breathe-aura-circle {
   position: absolute;
-  inset: 0;
+  width: 158px;
+  height: 158px;
   border-radius: 50%;
-  border: 1.5px solid var(--btn-primary-border);
   background: radial-gradient(
     circle,
-    hsla(var(--accent-h), 64%, 58%, 0.28) 0%,
-    hsla(var(--accent-h), 58%, 48%, 0.08) 65%,
+    hsla(var(--accent-h), 64%, 58%, 0.22) 0%,
+    hsla(var(--accent-h), 58%, 48%, 0.06) 66%,
     transparent 100%
   );
-  box-shadow: 0 0 54px var(--accent-glow);
-  transition: transform 0.12s linear;
+  box-shadow: 0 0 46px var(--accent-glow);
+  pointer-events: none;
+}
+
+.breathe-dial-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
 .breathe-center-text {
@@ -379,7 +424,7 @@
 
 .breathe-phase-label {
   font-family: var(--font-serif);
-  font-size: 28px;
+  font-size: 30px;
   color: var(--text-strong);
 }
 
@@ -387,7 +432,30 @@
   font-family: var(--font-mono);
   font-size: 22px;
   color: var(--accent);
-  margin-top: 4px;
+  margin-top: 2px;
+}
+
+.breathe-steps {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.breathe-step-pill {
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--hairline);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  color: var(--subtle);
+  transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.breathe-step-pill.is-active {
+  color: var(--text-strong);
+  border-color: var(--btn-primary-border);
+  background: var(--accent-soft);
 }
 
 /* WoodenFish (G-06) */
@@ -449,16 +517,25 @@
 
 .woodfish-pad-shell {
   position: relative;
-  width: 176px;
-  height: 176px;
+  width: 210px;
+  height: 210px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.woodfish-ripple {
+.woodfish-ticks {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.woodfish-ripple {
+  position: absolute;
+  inset: 22px;
   border-radius: 50%;
   border: 1.5px solid var(--accent);
   pointer-events: none;
@@ -471,7 +548,7 @@
     opacity: 0.72;
   }
   100% {
-    transform: scale(1.65);
+    transform: scale(1.55);
     opacity: 0;
   }
 }
@@ -487,7 +564,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+  transition: transform 0.24s var(--return-ease), box-shadow 0.2s ease;
 }
 
 .woodfish-pad:hover {
@@ -496,6 +573,8 @@
 
 .woodfish-pad.is-pressed {
   transform: scale(0.92);
+  transition-duration: var(--press-duration);
+  transition-timing-function: var(--press-ease);
 }
 
 .woodfish-pad-inner {

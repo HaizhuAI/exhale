@@ -13,6 +13,8 @@
 }
 
 .playlist-row {
+  position: relative;
+  overflow: hidden;
   display: grid;
   grid-template-columns: 28px 44px 1fr auto auto;
   align-items: center;
@@ -31,6 +33,25 @@
 .playlist-row.is-current {
   background: var(--accent-soft);
   border-bottom-color: var(--btn-primary-border);
+}
+
+.playlist-row.is-current::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 110px;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--prism-peach),
+    var(--prism-core),
+    var(--prism-cyan),
+    transparent
+  );
+  animation: glintSweep 6.5s ease-in-out infinite;
 }
 
 .playlist-idx {

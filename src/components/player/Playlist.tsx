@@ -84,7 +84,7 @@ export function Playlist() {
             })}
           </div>
 
-          <Annot className="sound-showcase-card" label="NOW_PLAYING // CURATED" always>
+          <Annot className="sound-showcase-card beam-frame" label="NOW_PLAYING // CURATED" always>
             <div style={{ marginBottom: 22 }}>
               <TrackCover track={currentTrack} size={196} radius={18} active={isPlaying} />
             </div>
@@ -115,7 +115,7 @@ export function Playlist() {
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
               <button
                 type="button"
-                className="btn-pill is-primary"
+                className="btn-pill is-primary beam-pill"
                 onClick={() => void toggle()}
                 data-cursor="hover"
               >

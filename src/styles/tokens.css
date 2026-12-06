@@ -153,6 +153,21 @@
   --radius-lg: 20px;
   --radius-pill: 999px;
 
+  /* Dark Iridescent Light-Trace & Tactile Craft Tokens */
+  --prism-peach: #f5b887;
+  --prism-rose: #e87aa4;
+  --prism-violet: #9c7cf4;
+  --prism-cyan: #74ccf8;
+  --prism-core: #ffffff;
+
+  --press-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --return-ease: cubic-bezier(0.2, 0.9, 0.34, 1.16);
+  --press-duration: 45ms;
+
+  --beam-opacity: 0.56;
+  --beam-bloom-opacity: 0.18;
+  --beam-duration: 9.5s;
+
   transition: --accent-h 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -304,4 +319,57 @@
   --ios-fab-bg: #eff6f5;
   --ios-fab-border: rgba(255, 255, 255, 0.8);
   --ios-fab-tip-bg: rgba(255, 255, 255, 0.92);
+
+  --beam-opacity: 0.38;
+  --beam-bloom-opacity: 0;
+  --beam-duration: 11s;
+}
+
+:root[data-scene="obsidian-halo"] {
+  --bg: #040407;
+  --bg-elev: #09090f;
+  --surface: rgba(255, 255, 255, 0.032);
+  --surface-hover: rgba(255, 255, 255, 0.072);
+  --surface-subtle: rgba(255, 255, 255, 0.02);
+  --hairline: rgba(255, 255, 255, 0.088);
+  --hairline-strong: rgba(255, 255, 255, 0.18);
+
+  --text: #eeeef3;
+  --text-strong: #ffffff;
+  --muted: #8b8c99;
+  --subtle: #575866;
+
+  --accent: #c5a8ff;
+  --accent-dim: #8a6fe0;
+  --accent-soft: rgba(156, 124, 244, 0.14);
+  --accent-glow: rgba(156, 124, 244, 0.32);
+
+  --btn-primary-bg: linear-gradient(135deg, rgba(20, 19, 28, 0.96), rgba(10, 10, 15, 0.96));
+  --btn-primary-border: rgba(255, 255, 255, 0.18);
+  --btn-primary-text: #ffffff;
+  --btn-primary-shadow: 0 8px 28px rgba(156, 124, 244, 0.22), 0 0 22px rgba(232, 122, 164, 0.14);
+
+  --glass-bg: linear-gradient(
+    155deg,
+    rgba(16, 16, 23, 0.84) 0%,
+    rgba(7, 7, 11, 0.93) 100%
+  );
+  --card-bg: linear-gradient(160deg, rgba(15, 15, 21, 0.88), rgba(7, 7, 11, 0.96));
+  --note-bg: rgba(10, 10, 15, 0.92);
+  --input-bg: rgba(4, 4, 8, 0.68);
+  --toast-bg: rgba(10, 10, 16, 0.94);
+
+  --ios-card-bg: #07070c;
+  --ios-card-glass: rgba(8, 8, 13, 0.96);
+  --ios-card-border: rgba(255, 255, 255, 0.14);
+  --ios-ambient-opacity: 0.26;
+  --ios-fab-bg: #08080e;
+  --ios-fab-border: rgba(255, 255, 255, 0.2);
+
+  --intro-bg-solid: #040407;
+  --intro-bg: radial-gradient(circle at 50% 42%, #110f1d 0%, #040407 72%);
+
+  --beam-opacity: 0.95;
+  --beam-bloom-opacity: 0.34;
+  --beam-duration: 7.5s;
 }

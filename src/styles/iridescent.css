@@ -1,0 +1,266 @@
+@property --beam-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes beamOrbit {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+@keyframes glintSweep {
+  0% {
+    transform: translateX(-18%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.95;
+  }
+  88% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateX(118%);
+    opacity: 0;
+  }
+}
+
+/* Primary orbiting 1px optical border beam for signature cards */
+.beam-frame {
+  position: relative;
+  isolation: isolate;
+}
+
+.beam-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  z-index: 3;
+  opacity: var(--beam-opacity);
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0deg 210deg,
+    rgba(245, 184, 135, 0.85) 252deg,
+    rgba(232, 122, 164, 0.92) 288deg,
+    rgba(156, 124, 244, 0.95) 318deg,
+    rgba(116, 204, 248, 0.96) 340deg,
+    #ffffff 352deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: beamOrbit var(--beam-duration) linear infinite;
+  transition: opacity 0.35s ease;
+}
+
+.beam-frame::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+  pointer-events: none;
+  z-index: -1;
+  opacity: var(--beam-bloom-opacity);
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0deg 225deg,
+    rgba(245, 184, 135, 0.65) 265deg,
+    rgba(232, 122, 164, 0.72) 296deg,
+    rgba(156, 124, 244, 0.76) 326deg,
+    rgba(116, 204, 248, 0.78) 346deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  filter: blur(10px);
+  animation: beamOrbit var(--beam-duration) linear infinite;
+}
+
+:root[data-theme="light"] .beam-frame::before {
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0deg 225deg,
+    hsla(var(--accent-h), 52%, 38%, 0.45) 280deg,
+    rgba(255, 255, 255, 0.92) 330deg,
+    hsla(calc(var(--accent-h) + 28), 46%, 48%, 0.35) 352deg,
+    transparent 360deg
+  );
+}
+
+.beam-frame.is-celebrate::before {
+  opacity: 1;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--beam-angle),
+    rgba(245, 184, 135, 0.92),
+    rgba(232, 122, 164, 0.95),
+    rgba(156, 124, 244, 0.95),
+    rgba(116, 204, 248, 0.98),
+    #ffffff,
+    rgba(245, 184, 135, 0.92)
+  );
+}
+
+/* Signature dark-interior pill CTA with orbiting 1px prism perimeter */
+.beam-pill {
+  position: relative;
+  isolation: isolate;
+}
+
+.beam-pill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.92;
+  background: conic-gradient(
+    from var(--beam-angle),
+    rgba(255, 255, 255, 0.1) 0deg 210deg,
+    rgba(245, 184, 135, 0.9) 256deg,
+    rgba(232, 122, 164, 0.95) 292deg,
+    rgba(156, 124, 244, 0.96) 322deg,
+    rgba(116, 204, 248, 0.98) 344deg,
+    #ffffff 354deg,
+    rgba(255, 255, 255, 0.1) 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: beamOrbit var(--beam-duration) linear infinite;
+}
+
+:root[data-theme="light"] .beam-pill::before {
+  opacity: 0.36;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.08) 55%,
+    transparent 100%
+  );
+  animation: none;
+}
+
+/* Circular orb ring beam (FloatingPlayer FAB & WoodenFish pad) */
+.beam-orb {
+  position: relative;
+}
+
+.beam-orb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  padding: 1.5px;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0.58;
+  background: conic-gradient(
+    from var(--beam-angle),
+    rgba(255, 255, 255, 0.12) 0deg 200deg,
+    rgba(245, 184, 135, 0.88) 254deg,
+    rgba(232, 122, 164, 0.94) 292deg,
+    rgba(156, 124, 244, 0.95) 322deg,
+    rgba(116, 204, 248, 0.96) 344deg,
+    #ffffff 354deg,
+    rgba(255, 255, 255, 0.12) 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: beamOrbit var(--beam-duration) linear infinite;
+  animation-play-state: paused;
+  transition: opacity 0.28s ease;
+}
+
+.beam-orb.is-live::after {
+  opacity: 0.95;
+  animation-play-state: running;
+}
+
+:root[data-theme="light"] .beam-orb::after {
+  opacity: 0.35;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0deg 210deg,
+    hsla(var(--accent-h), 52%, 34%, 0.55) 285deg,
+    rgba(255, 255, 255, 0.95) 338deg,
+    transparent 360deg
+  );
+}
+
+:root[data-theme="light"] .beam-orb.is-live::after {
+  opacity: 0.72;
+}
+
+/* Tactile press feel & clean keyboard focus from ui-moments */
+.btn-pill,
+.note-action-btn,
+.nav-scene-pill,
+.nav-sound-pill {
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.22s var(--return-ease);
+}
+
+.btn-pill:active:not(:disabled),
+.note-action-btn:active:not(:disabled),
+.nav-scene-pill:active,
+.nav-sound-pill:active {
+  transform: scale(0.97);
+  transition-duration: var(--press-duration);
+  transition-timing-function: var(--press-ease);
+}
+
+:where(button, a, input, textarea, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --press-duration: 0s;
+  }
+
+  .beam-frame::before,
+  .beam-frame::after,
+  .beam-pill::before,
+  .beam-orb::after,
+  .section::before,
+  .playlist-row.is-current::after {
+    animation: none !important;
+  }
+}

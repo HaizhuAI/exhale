@@ -3,13 +3,14 @@ export type SceneId =
   | 'sunlit-sea'
   | 'spring-meadow'
   | 'rain-dusk'
-  | 'starlight-night';
+  | 'starlight-night'
+  | 'obsidian-halo';
 
 export type SceneTheme = 'light' | 'dark';
 
 export type ParticleMode = 'motes' | 'breeze' | 'warm' | 'rain' | 'stars';
 
-export type BackdropMode = 'photo' | 'rain-glass';
+export type BackdropMode = 'photo' | 'rain-glass' | 'obsidian-halo';
 
 export interface SceneDef {
   id: SceneId;
@@ -101,6 +102,21 @@ export const SCENES: SceneDef[] = [
     fallbackBg: '#080c16',
     scrim:
       'linear-gradient(180deg, rgba(7, 10, 18, 0.46) 0%, rgba(6, 9, 16, 0.38) 50%, rgba(5, 8, 14, 0.62) 100%)',
+  },
+  {
+    id: 'obsidian-halo',
+    name: '暗黑流光',
+    en: 'Obsidian Halo',
+    theme: 'dark',
+    tag: '流光',
+    desc: '曜石黑场与虹彩流光地平线',
+    hue: 256,
+    image: 'scenes/obsidian-halo.webp',
+    backdropMode: 'obsidian-halo',
+    particleMode: 'stars',
+    fallbackBg: '#040407',
+    scrim:
+      'linear-gradient(180deg, rgba(4, 4, 7, 0.18) 0%, rgba(4, 4, 7, 0.22) 55%, rgba(4, 4, 7, 0.54) 100%)',
   },
 ];
 
